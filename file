@@ -1,0 +1,3968 @@
+/* # RigVani - Complete Single File Application ```html < !DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="RigVani - Ancient Wisdom for Modern Life. Learn Vedic mantras and receive AI-powered guidance inspired by Hindu scriptures." /><meta name="keywords" content="vedic mantras, hindu philosophy, spiritual guidance, bhagavad gita, upanishads, rigvani" /><meta property="og:title" content="RigVani - Ancient Wisdom for Modern Life" /><meta property="og:description" content="Learn Vedic mantras and receive AI-powered spiritual guidance" /><title>RigVani - Ancient Wisdom for Modern Life</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />< !--============================================================-->< !-- SECTION 1 — GLOBAL CSS STYLES -->< !--============================================================--><style>
+
+/* ---------- 1A. CSS CUSTOM PROPERTIES (DESIGN TOKENS) ---------- */
+:root {
+    --bg-primary: #FDFAF5;
+    --bg-secondary: #F5EFE0;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #FFFDF8;
+    --bg-overlay: rgba(44, 24, 16, 0.55);
+
+    --text-primary: #2C1810;
+    --text-secondary: #5C4A3A;
+    --text-muted: #8B7355;
+    --text-inverse: #FDFAF5;
+
+    --accent-saffron: #E8620A;
+    --accent-saffron-lt: #FF8534;
+    --accent-saffron-dk: #C4520A;
+    --accent-gold: #D4AF37;
+    --accent-gold-lt: #F0D060;
+    --accent-crimson: #8B1A1A;
+
+    --border-lt: #E8DCC8;
+    --border-md: #D4C4A8;
+
+    --shadow-sm: 0 1px 3px rgba(44, 24, 16, .08);
+    --shadow-md: 0 4px 12px rgba(44, 24, 16, .10);
+    --shadow-lg: 0 8px 32px rgba(44, 24, 16, .12);
+    --shadow-xl: 0 16px 48px rgba(44, 24, 16, .15);
+    --glow: 0 0 28px rgba(232, 98, 10, .22);
+
+    --r-sm: 8px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --r-xl: 28px;
+    --r-full: 9999px;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-dev: 'Noto Sans Devanagari', serif;
+    --font-ser: 'Crimson Pro', Georgia, serif;
+
+    --nav-h: 68px;
+    --trans: 240ms ease;
+}
+
+/* ---------- 1B. DARK THEME ---------- */
+[data-theme="dark"] {
+    --bg-primary: #0F0A06;
+    --bg-secondary: #1A1208;
+    --bg-card: #1E1510;
+    --bg-elevated: #251A12;
+    --bg-overlay: rgba(0, 0, 0, .70);
+
+    --text-primary: #F5EFE0;
+    --text-secondary: #C8B89A;
+    --text-muted: #8B7A60;
+    --text-inverse: #0F0A06;
+
+    --border-lt: #2C2018;
+    --border-md: #3C2E20;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, .35);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, .45);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, .55);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, .65);
+}
+
+/* ---------- 1C. RESET & BASE ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background var(--trans), color var(--trans);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---------- 1D. SCROLLBAR ---------- */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-md);
+    border-radius: var(--r-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-saffron);
+}
+
+::selection {
+    background: rgba(232, 98, 10, .2);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-saffron);
+    outline-offset: 3px;
+    border-radius: var(--r-sm);
+}
+
+/* ---------- 1E. TYPOGRAPHY SCALE ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+h1 {
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+}
+
+h3 {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+.font-dev {
+    font-family: var(--font-dev);
+}
+
+.font-ser {
+    font-family: var(--font-ser);
+}
+
+/* ---------- 1F. LAYOUT UTILITIES ---------- */
+.container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 96px 0;
+}
+
+.section-sm {
+    padding: 64px 0;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-sm {
+    gap: 8px;
+}
+
+.gap-md {
+    gap: 16px;
+}
+
+.gap-lg {
+    gap: 24px;
+}
+
+.gap-xl {
+    gap: 40px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+/* ---------- 1G. GRADIENT & GLASS UTILITIES ---------- */
+.grad-saffron {
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-gold));
+}
+
+.grad-hero {
+    background: linear-gradient(160deg,
+            var(--bg-primary) 0%,
+            rgba(232, 98, 10, .05) 40%,
+            rgba(212, 175, 55, .07) 70%,
+            var(--bg-primary) 100%);
+}
+
+.glass {
+    background: rgba(255, 253, 248, .88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+[data-theme="dark"] .glass {
+    background: rgba(30, 21, 16, .88);
+}
+
+/* ---------- 1H. ANIMATIONS ---------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideR {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulsGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 12px rgba(232, 98, 10, .2);
+    }
+
+    50% {
+        box-shadow: 0 0 32px rgba(232, 98, 10, .45);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.anim-fade-up {
+    animation: fadeUp .55s ease both;
+}
+
+.anim-fade-in {
+    animation: fadeIn .4s ease both;
+}
+
+.anim-slide-r {
+    animation: slideR .4s ease both;
+}
+
+.anim-float {
+    animation: float 3.2s ease-in-out infinite;
+}
+
+.anim-puls {
+    animation: pulsGlow 2s ease-in-out infinite;
+}
+
+.anim-bounce {
+    animation: bounce 1.8s ease-in-out infinite;
+}
+
+.delay-1 {
+    animation-delay: .1s;
+}
+
+.delay-2 {
+    animation-delay: .2s;
+}
+
+.delay-3 {
+    animation-delay: .3s;
+}
+
+.delay-4 {
+    animation-delay: .4s;
+}
+
+/* skeleton loader */
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--border-lt) 50%, var(--bg-secondary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+    border-radius: var(--r-sm);
+}
+
+/* ---------- 1I. COMPONENT — BADGE ---------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--r-full);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.badge-saffron {
+    background: rgba(232, 98, 10, .12);
+    color: var(--accent-saffron-dk);
+    border: 1px solid rgba(232, 98, 10, .25);
+}
+
+.badge-gold {
+    background: rgba(212, 175, 55, .12);
+    color: #92711A;
+    border: 1px solid rgba(212, 175, 55, .3);
+}
+
+.badge-blue {
+    background: rgba(29, 78, 216, .08);
+    color: #1D4ED8;
+    border: 1px solid rgba(29, 78, 216, .2);
+}
+
+.badge-green {
+    background: rgba(21, 128, 61, .08);
+    color: #15803D;
+    border: 1px solid rgba(21, 128, 61, .2);
+}
+
+.badge-purple {
+    background: rgba(124, 58, 237, .08);
+    color: #7C3AED;
+    border: 1px solid rgba(124, 58, 237, .2);
+}
+
+.badge-red {
+    background: rgba(194, 65, 12, .08);
+    color: #C2410C;
+    border: 1px solid rgba(194, 65, 12, .2);
+}
+
+/* ---------- 1J. COMPONENT — BUTTONS ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 26px;
+    border-radius: var(--r-full);
+    font-size: .92rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    transition: all var(--trans);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0);
+    transition: background .2s;
+}
+
+.btn:hover::after {
+    background: rgba(255, 255, 255, .12);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-saffron-dk));
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(232, 98, 10, .35);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 28px rgba(232, 98, 10, .5);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-saffron);
+    color: var(--accent-saffron);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+}
+
+.btn-ghost:hover {
+    color: var(--accent-saffron);
+    background: rgba(232, 98, 10, .07);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--r-full);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-lt);
+    font-size: 1.1rem;
+}
+
+.btn-icon:hover {
+    background: rgba(232, 98, 10, .1);
+    color: var(--accent-saffron);
+    border-color: rgba(232, 98, 10, .3);
+}
+
+.btn-sm {
+    padding: 8px 18px;
+    font-size: .82rem;
+}
+
+.btn-lg {
+    padding: 16px 36px;
+    font-size: 1.02rem;
+}
+
+/* ---------- 1K. COMPONENT — CARD ---------- */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--trans);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+    border-color: rgba(232, 98, 10, .25);
+}
+
+.card-accent-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-saffron), var(--accent-gold));
+}
+
+/* ---------- 1L. COMPONENT — INPUTS ---------- */
+.input {
+    width: 100%;
+    padding: 13px 18px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-md);
+    border-radius: var(--r-md);
+    font-size: .95rem;
+    font-family: var(--font-sans);
+    transition: border-color var(--trans), box-shadow var(--trans);
+    outline: none;
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+.input:focus {
+    border-color: var(--accent-saffron);
+    box-shadow: 0 0 0 3px rgba(232, 98, 10, .12);
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ---------- 1M. COMPONENT — DIVIDER ---------- */
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-md), transparent);
+    margin: 40px 0;
+}
+
+/* ---------- 1N. COMPONENT — TOOLTIP ---------- */
+.tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+.tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: var(--text-inverse);
+    padding: 6px 12px;
+    border-radius: var(--r-sm);
+    font-size: .78rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 100;
+}
+
+.tooltip-wrap:hover .tooltip {
+    opacity: 1;
+}
+
+/* ---------- 1O. COMPONENT — PROGRESS BAR ---------- */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-secondary);
+    border-radius: var(--r-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-saffron), var(--accent-gold));
+    border-radius: var(--r-full);
+    transition: width .5s ease;
+}
+
+/* ---------- 1P. COMPONENT — TAG ---------- */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: var(--r-full);
+    font-size: .78rem;
+    font-weight: 500;
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    border: 1px solid var(--border-lt);
+    transition: all .2s;
+    cursor: pointer;
+}
+
+.tag:hover,
+.tag.active {
+    background: rgba(232, 98, 10, .1);
+    color: var(--accent-saffron);
+    border-color: rgba(232, 98, 10, .3);
+}
+
+.tag.active {
+    font-weight: 600;
+}
+
+/* ---------- 1Q. COMPONENT — MODAL ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn .25s ease;
+}
+
+.modal-box {
+    background: var(--bg-card);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-xl);
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeUp .35s ease;
+    border: 1px solid var(--border-lt);
+}
+
+.modal-header {
+    padding: 28px 32px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    background: var(--bg-card);
+    z-index: 2;
+    border-bottom: 1px solid var(--border-lt);
+    padding-bottom: 20px;
+}
+
+.modal-body {
+    padding: 28px 32px;
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-full);
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+}
+
+.modal-close:hover {
+    background: rgba(232, 98, 10, .1);
+    color: var(--accent-saffron);
+}
+
+/* ---------- 1R. COMPONENT — TABS ---------- */
+.tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-secondary);
+    padding: 4px;
+    border-radius: var(--r-md);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 9px 16px;
+    border-radius: calc(var(--r-md) - 4px);
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all .2s;
+}
+
+.tab-btn.active {
+    background: var(--bg-card);
+    color: var(--accent-saffron);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 1S. COMPONENT — NOTIFICATION TOAST ---------- */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-md);
+    border-radius: var(--r-md);
+    padding: 14px 20px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideR .35s ease;
+    min-width: 260px;
+    max-width: 340px;
+    font-size: .88rem;
+    font-weight: 500;
+}
+
+.toast-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.toast-success {
+    border-left: 3px solid #15803D;
+}
+
+.toast-info {
+    border-left: 3px solid var(--accent-saffron);
+}
+
+/* ============================================================ */
+/*  SECTION 2 — NAVIGATION STYLES                              */
+/* ============================================================ */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    height: var(--nav-h);
+    border-bottom: 1px solid transparent;
+    transition: all var(--trans);
+}
+
+#navbar.scrolled {
+    background: var(--bg-card);
+    border-color: var(--border-lt);
+    box-shadow: var(--shadow-sm);
+}
+
+#navbar .glass {
+    border-bottom: 1px solid var(--border-lt);
+}
+
+.nav-inner {
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -.02em;
+}
+
+.nav-logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 2px 12px rgba(232, 98, 10, .3);
+}
+
+.nav-logo span {
+    color: var(--accent-saffron);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-link {
+    padding: 8px 16px;
+    border-radius: var(--r-full);
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all .2s;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-saffron);
+    background: rgba(232, 98, 10, .08);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-saffron);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lang-toggle {
+    display: flex;
+    background: var(--bg-secondary);
+    border-radius: var(--r-full);
+    padding: 3px;
+    border: 1px solid var(--border-lt);
+    overflow: hidden;
+}
+
+.lang-btn {
+    padding: 5px 14px;
+    border-radius: var(--r-full);
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all .2s;
+}
+
+.lang-btn.active {
+    background: var(--accent-saffron);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(232, 98, 10, .3);
+}
+
+.theme-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--r-full);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-lt);
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+}
+
+.theme-btn:hover {
+    border-color: var(--accent-saffron);
+    color: var(--accent-saffron);
+}
+
+/* hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    border-radius: var(--r-sm);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-lt);
+}
+
+.hamburger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all .3s;
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* mobile nav drawer */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-card);
+    z-index: 490;
+    padding: 24px;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--border-lt);
+    overflow-y: auto;
+}
+
+.mobile-nav.open {
+    display: flex;
+    animation: fadeIn .25s ease;
+}
+
+.mobile-nav .nav-link {
+    font-size: 1.05rem;
+    padding: 14px 20px;
+}
+
+/* ============================================================ */
+/*  SECTION 3 — HOME PAGE STYLES                               */
+/* ============================================================ */
+
+/* --- HERO --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-h);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(160deg,
+            var(--bg-primary) 0%,
+            rgba(232, 98, 10, .05) 40%,
+            rgba(212, 175, 55, .07) 70%,
+            var(--bg-primary) 100%);
+}
+
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-orb-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(232, 98, 10, .12), transparent 70%);
+    top: -100px;
+    right: -100px;
+}
+
+.hero-orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212, 175, 55, .10), transparent 70%);
+    bottom: -50px;
+    left: 10%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: var(--r-full);
+    background: rgba(232, 98, 10, .1);
+    border: 1px solid rgba(232, 98, 10, .25);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--accent-saffron);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    margin-bottom: 20px;
+    line-height: 1.12;
+}
+
+.hero-title-accent {
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    margin-bottom: 36px;
+    max-width: 480px;
+}
+
+.hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.hero-note {
+    font-size: .82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-card-main {
+    background: var(--bg-card);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-xl);
+    padding: 36px;
+    border: 1px solid var(--border-lt);
+    position: relative;
+    max-width: 360px;
+    width: 100%;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+.hero-card-main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(232, 98, 10, .04), rgba(212, 175, 55, .03));
+    pointer-events: none;
+}
+
+.hero-card-symbol {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 16px;
+    line-height: 1;
+}
+
+.hero-card-mantra {
+    font-family: var(--font-dev);
+    font-size: 1.2rem;
+    color: var(--accent-saffron-dk);
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.hero-card-trans {
+    font-family: var(--font-ser);
+    font-size: .95rem;
+    font-style: italic;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.hero-card-meaning {
+    font-size: .82rem;
+    text-align: center;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border-radius: var(--r-md);
+    padding: 12px;
+    line-height: 1.55;
+}
+
+.hero-float-badge {
+    position: absolute;
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-md);
+    padding: 10px 16px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.hero-float-badge.b1 {
+    top: -20px;
+    left: -30px;
+    animation: float 2.8s .5s ease-in-out infinite;
+}
+
+.hero-float-badge.b2 {
+    bottom: 10px;
+    right: -30px;
+    animation: float 3.2s 1s ease-in-out infinite;
+}
+
+/* --- STATS BAR --- */
+.stats-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    padding: 32px 40px;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid var(--border-lt);
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent-saffron);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: .82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* --- FEATURES SECTION --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.feature-card {
+    padding: 32px;
+    border-radius: var(--r-xl);
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--trans);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-saffron), var(--accent-gold));
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-lg);
+    background: rgba(232, 98, 10, .1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.feature-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.feature-desc {
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+/* --- FEATURED MANTRAS --- */
+.mantra-preview-card {
+    padding: 28px;
+    border-radius: var(--r-xl);
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    cursor: pointer;
+    transition: all var(--trans);
+    position: relative;
+    overflow: hidden;
+}
+
+.mantra-preview-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+    border-color: rgba(232, 98, 10, .3);
+}
+
+.mantra-preview-emoji {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.mantra-preview-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.mantra-preview-source {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.mantra-preview-sanskrit {
+    font-family: var(--font-dev);
+    font-size: 1rem;
+    color: var(--accent-saffron-dk);
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.mantra-preview-meaning {
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+/* --- SECTION HEADER --- */
+.section-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.section-header h2 {
+    margin-bottom: 14px;
+}
+
+.section-header p {
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-saffron);
+    margin-bottom: 12px;
+}
+
+/* ============================================================ */
+/*  SECTION 4 — MANTRA PAGE STYLES                             */
+/* ============================================================ */
+.page-hero {
+    padding-top: calc(var(--nav-h) + 56px);
+    padding-bottom: 56px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(232, 98, 10, .04) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border-lt);
+}
+
+.page-hero h1 {
+    margin-bottom: 12px;
+}
+
+.page-hero p {
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.search-filter-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.search-wrap {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+}
+
+.search-wrap .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.search-wrap input {
+    padding-left: 44px;
+}
+
+.filter-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* mantra cards grid */
+.mantras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 24px;
+}
+
+.mantra-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    padding: 28px;
+    cursor: pointer;
+    transition: all var(--trans);
+    position: relative;
+    overflow: hidden;
+}
+
+.mantra-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: rgba(232, 98, 10, .3);
+}
+
+.mantra-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.mantra-card-emoji {
+    font-size: 2rem;
+}
+
+.mantra-card-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.mantra-card-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-full);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-lt);
+    color: var(--text-muted);
+    font-size: .85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+    cursor: pointer;
+}
+
+.mantra-card-action-btn:hover {
+    background: rgba(232, 98, 10, .1);
+    color: var(--accent-saffron);
+    border-color: rgba(232, 98, 10, .3);
+}
+
+.mantra-card-action-btn.active {
+    background: rgba(232, 98, 10, .15);
+    color: var(--accent-saffron);
+    border-color: var(--accent-saffron);
+}
+
+.mantra-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.mantra-card-source {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.mantra-card-sanskrit {
+    font-family: var(--font-dev);
+    font-size: 1rem;
+    color: var(--accent-saffron-dk);
+    line-height: 1.8;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--accent-saffron);
+    padding-left: 14px;
+    background: rgba(232, 98, 10, .04);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 10px 14px;
+}
+
+.mantra-card-meaning {
+    font-size: .85rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.mantra-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mantra-card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.mantra-card-tag {
+    padding: 3px 10px;
+    background: var(--bg-secondary);
+    border-radius: var(--r-full);
+    font-size: .72rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border-lt);
+}
+
+/* --- MANTRA MODAL STYLES --- */
+.mantra-modal-emoji {
+    font-size: 3rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.mantra-modal-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.mantra-modal-source {
+    font-size: .85rem;
+    color: var(--text-muted);
+}
+
+.mantra-modal-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.mantra-full-sanskrit {
+    font-family: var(--font-dev);
+    font-size: 1.3rem;
+    color: var(--accent-saffron-dk);
+    line-height: 2;
+    padding: 24px;
+    background: rgba(232, 98, 10, .04);
+    border: 1px solid rgba(232, 98, 10, .15);
+    border-radius: var(--r-lg);
+    text-align: center;
+    white-space: pre-line;
+    margin-bottom: 16px;
+}
+
+.mantra-transliteration {
+    font-family: var(--font-ser);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    text-align: center;
+    white-space: pre-line;
+    line-height: 2;
+    margin-bottom: 28px;
+}
+
+.meaning-box {
+    padding: 20px;
+    border-radius: var(--r-lg);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-lt);
+    margin-bottom: 16px;
+}
+
+.meaning-box h4 {
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.meaning-box p {
+    font-size: .93rem;
+    line-height: 1.75;
+}
+
+.word-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+.word-card {
+    padding: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-md);
+    text-align: center;
+}
+
+.word-card-sanskrit {
+    font-family: var(--font-dev);
+    font-size: 1.1rem;
+    color: var(--accent-saffron);
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.word-card-roman {
+    font-size: .78rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.word-card-meaning {
+    font-size: .78rem;
+    line-height: 1.45;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+}
+
+.benefit-item {
+    padding: 10px 14px;
+    background: rgba(21, 128, 61, .06);
+    border: 1px solid rgba(21, 128, 61, .15);
+    border-radius: var(--r-md);
+    font-size: .82rem;
+    color: #15803D;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- AUDIO PLAYER --- */
+.audio-player {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-lg);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.audio-play-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-full);
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-saffron-dk));
+    color: #fff;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(232, 98, 10, .35);
+    transition: all .2s;
+    flex-shrink: 0;
+}
+
+.audio-play-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(232, 98, 10, .45);
+}
+
+.audio-waveform {
+    flex: 1;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    overflow: hidden;
+}
+
+.audio-bar {
+    flex: 1;
+    max-width: 4px;
+    background: var(--border-md);
+    border-radius: 2px;
+    transition: height .1s;
+}
+
+.audio-bar.active {
+    background: var(--accent-saffron);
+}
+
+.audio-time {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.audio-note {
+    font-size: .78rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* --- PRACTICE MODE --- */
+.practice-mode {
+    background: linear-gradient(135deg, rgba(232, 98, 10, .06), rgba(212, 175, 55, .06));
+    border: 2px solid rgba(232, 98, 10, .2);
+    border-radius: var(--r-xl);
+    padding: 32px;
+    text-align: center;
+}
+
+.practice-counter {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--accent-saffron);
+    line-height: 1;
+    margin: 16px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.practice-target {
+    font-size: .9rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.practice-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.practice-tap {
+    font-family: var(--font-dev);
+    font-size: 1.5rem;
+    color: var(--accent-saffron-dk);
+    background: rgba(232, 98, 10, .05);
+    border: 1px solid rgba(232, 98, 10, .2);
+    border-radius: var(--r-lg);
+    padding: 16px 24px;
+    line-height: 1.8;
+    white-space: pre-line;
+    margin: 20px 0;
+}
+
+/* ============================================================ */
+/*  SECTION 5 — GUIDANCE PAGE STYLES                           */
+/* ============================================================ */
+.guidance-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    height: calc(100vh - var(--nav-h) - 80px);
+    min-height: 500px;
+}
+
+.guidance-sidebar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.guidance-sidebar h3 {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.suggested-question {
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-md);
+    font-size: .85rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all .2s;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.suggested-question:hover {
+    border-color: var(--accent-saffron);
+    color: var(--accent-saffron);
+    background: rgba(232, 98, 10, .06);
+}
+
+.chat-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-lt);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-elevated);
+}
+
+.chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-full);
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.chat-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .8rem;
+    color: var(--text-muted);
+}
+
+.chat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #15803D;
+    animation: bounce 1.5s ease-in-out infinite;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.msg-row {
+    display: flex;
+    gap: 12px;
+    animation: fadeUp .4s ease;
+}
+
+.msg-row.user {
+    flex-direction: row-reverse;
+}
+
+.msg-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-full);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.msg-avatar.ai {
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-gold));
+    color: #fff;
+}
+
+.msg-avatar.user {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-md);
+}
+
+.msg-bubble {
+    max-width: 78%;
+    padding: 16px 20px;
+    border-radius: var(--r-lg);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+.msg-bubble.user {
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-saffron-dk));
+    color: #fff;
+    border-radius: var(--r-lg) var(--r-sm) var(--r-lg) var(--r-lg);
+}
+
+.msg-bubble.ai {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-sm) var(--r-lg) var(--r-lg) var(--r-lg);
+}
+
+/* AI response cards */
+.ai-response-section {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-md);
+    position: relative;
+}
+
+.ai-response-section::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: var(--r-sm) 0 0 var(--r-sm);
+}
+
+.ai-rs-interpretation::before {
+    background: var(--accent-saffron);
+}
+
+.ai-rs-scripture::before {
+    background: var(--accent-gold);
+}
+
+.ai-rs-psychology::before {
+    background: #7C3AED;
+}
+
+.ai-rs-advice::before {
+    background: #15803D;
+}
+
+.ai-rs-mantra::before {
+    background: var(--accent-crimson);
+}
+
+.ai-section-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ai-section-text {
+    font-size: .88rem;
+    line-height: 1.72;
+}
+
+.ai-scripture-quote {
+    font-family: var(--font-ser);
+    font-style: italic;
+    font-size: .95rem;
+    color: var(--accent-saffron-dk);
+    border-left: 3px solid var(--accent-gold);
+    padding-left: 12px;
+    margin: 8px 0;
+    line-height: 1.65;
+}
+
+.ai-scripture-cite {
+    font-size: .75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.ai-mantra-box {
+    background: rgba(232, 98, 10, .06);
+    border: 1px solid rgba(232, 98, 10, .2);
+    border-radius: var(--r-md);
+    padding: 14px;
+    margin-top: 8px;
+}
+
+.ai-mantra-box-sanskrit {
+    font-family: var(--font-dev);
+    color: var(--accent-saffron-dk);
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.ai-mantra-box-name {
+    font-size: .8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* typing indicator */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 18px;
+}
+
+.typing-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: bounce .9s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.chat-input-area {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-lt);
+    background: var(--bg-elevated);
+}
+
+.chat-input-wrap {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.chat-textarea {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border-md);
+    border-radius: var(--r-lg);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: .92rem;
+    font-family: var(--font-sans);
+    resize: none;
+    max-height: 140px;
+    overflow-y: auto;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    line-height: 1.5;
+}
+
+.chat-textarea:focus {
+    border-color: var(--accent-saffron);
+    box-shadow: 0 0 0 3px rgba(232, 98, 10, .1);
+}
+
+.chat-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.chat-send-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--r-full);
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-saffron-dk));
+    color: #fff;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(232, 98, 10, .35);
+    transition: all .2s;
+}
+
+.chat-send-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(232, 98, 10, .45);
+}
+
+.chat-send-btn:disabled {
+    opacity: .5;
+    transform: none;
+}
+
+.chat-disclaimer {
+    font-size: .72rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* welcome state */
+.chat-welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    gap: 16px;
+}
+
+.chat-welcome-icon {
+    font-size: 3rem;
+}
+
+.chat-welcome h2 {
+    font-size: 1.5rem;
+}
+
+.chat-welcome p {
+    max-width: 400px;
+    font-size: .93rem;
+}
+
+/* ============================================================ */
+/*  SECTION 6 — ABOUT PAGE STYLES                              */
+/* ============================================================ */
+.about-hero {
+    padding-top: calc(var(--nav-h) + 80px);
+    padding-bottom: 80px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(232, 98, 10, .05) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border-lt);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.about-card {
+    padding: 36px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.disclaimer-box {
+    background: rgba(232, 98, 10, .05);
+    border: 1.5px solid rgba(232, 98, 10, .2);
+    border-radius: var(--r-xl);
+    padding: 28px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.disclaimer-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.scripture-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.scripture-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-lt);
+}
+
+.scripture-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.scripture-name {
+    font-weight: 700;
+    font-size: .95rem;
+    margin-bottom: 4px;
+}
+
+.scripture-desc {
+    font-size: .82rem;
+    color: var(--text-muted);
+}
+
+/* ============================================================ */
+/*  SECTION 7 — DIAGRAM STYLES                                 */
+/* ============================================================ */
+.diagrams-page {
+    padding-top: calc(var(--nav-h) + 40px);
+    padding-bottom: 80px;
+}
+
+.diagram-section {
+    margin-bottom: 64px;
+}
+
+.diagram-section h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+}
+
+.diagram-section h3 span {
+    padding: 4px 12px;
+    background: rgba(232, 98, 10, .1);
+    border-radius: var(--r-full);
+    font-size: .78rem;
+    color: var(--accent-saffron);
+}
+
+/* Architecture diagram */
+.arch-diagram {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    padding: 32px;
+    overflow-x: auto;
+}
+
+.arch-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.arch-layer {
+    border-radius: var(--r-lg);
+    padding: 16px 20px;
+    border: 1.5px solid;
+}
+
+.arch-layer-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.arch-layer-boxes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.arch-box {
+    padding: 8px 16px;
+    border-radius: var(--r-md);
+    font-size: .82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.arch-arrow {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    line-height: 1;
+    margin: -6px 0;
+}
+
+/* layer colours */
+.layer-ui {
+    border-color: rgba(232, 98, 10, .3);
+    background: rgba(232, 98, 10, .04);
+}
+
+.layer-ui .arch-box {
+    background: rgba(232, 98, 10, .12);
+    color: var(--accent-saffron-dk);
+}
+
+.layer-ui .arch-layer-label {
+    color: var(--accent-saffron);
+}
+
+.layer-state {
+    border-color: rgba(212, 175, 55, .35);
+    background: rgba(212, 175, 55, .04);
+}
+
+.layer-state .arch-box {
+    background: rgba(212, 175, 55, .15);
+    color: #92711A;
+}
+
+.layer-state .arch-layer-label {
+    color: #92711A;
+}
+
+.layer-service {
+    border-color: rgba(124, 58, 237, .3);
+    background: rgba(124, 58, 237, .04);
+}
+
+.layer-service .arch-box {
+    background: rgba(124, 58, 237, .12);
+    color: #7C3AED;
+}
+
+.layer-service .arch-layer-label {
+    color: #7C3AED;
+}
+
+.layer-data {
+    border-color: rgba(21, 128, 61, .3);
+    background: rgba(21, 128, 61, .04);
+}
+
+.layer-data .arch-box {
+    background: rgba(21, 128, 61, .12);
+    color: #15803D;
+}
+
+.layer-data .arch-layer-label {
+    color: #15803D;
+}
+
+/* user flow diagram */
+.flow-diagram {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    padding: 32px;
+    overflow-x: auto;
+}
+
+.flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+
+.flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.flow-box {
+    padding: 12px 20px;
+    border-radius: var(--r-md);
+    font-size: .85rem;
+    font-weight: 600;
+    min-width: 130px;
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid;
+}
+
+.flow-box-primary {
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-saffron-dk));
+    color: #fff;
+    border-color: var(--accent-saffron-dk);
+    box-shadow: 0 4px 14px rgba(232, 98, 10, .3);
+}
+
+.flow-box-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-md);
+}
+
+.flow-box-action {
+    background: rgba(212, 175, 55, .12);
+    color: #92711A;
+    border-color: rgba(212, 175, 55, .3);
+}
+
+.flow-box-result {
+    background: rgba(21, 128, 61, .08);
+    color: #15803D;
+    border-color: rgba(21, 128, 61, .25);
+}
+
+.flow-label {
+    font-size: .72rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.flow-arrow {
+    font-size: 1.4rem;
+    color: var(--border-md);
+    padding: 0 6px;
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.flow-branch {
+    display: flex;
+    gap: 0;
+    position: relative;
+}
+
+.flow-branch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 20px;
+    width: 1.5px;
+    background: var(--border-md);
+    top: -20px;
+}
+
+.flow-v-arrow {
+    text-align: center;
+    font-size: 1.3rem;
+    color: var(--border-md);
+    line-height: 1;
+    margin: 4px 0;
+}
+
+/* component tree */
+.comp-tree {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    padding: 32px;
+    font-family: var(--font-sans);
+    overflow-x: auto;
+}
+
+.tree-node {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: .85rem;
+}
+
+.tree-connector {
+    color: var(--text-muted);
+    font-family: monospace;
+    font-size: .9rem;
+    white-space: pre;
+}
+
+.tree-chip {
+    padding: 3px 12px;
+    border-radius: var(--r-full);
+    font-size: .78rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tc-page {
+    background: rgba(232, 98, 10, .12);
+    color: var(--accent-saffron-dk);
+}
+
+.tc-layout {
+    background: rgba(29, 78, 216, .08);
+    color: #1D4ED8;
+}
+
+.tc-feature {
+    background: rgba(21, 128, 61, .08);
+    color: #15803D;
+}
+
+.tc-context {
+    background: rgba(212, 175, 55, .12);
+    color: #92711A;
+}
+
+.tc-service {
+    background: rgba(124, 58, 237, .08);
+    color: #7C3AED;
+}
+
+/* data flow diagram */
+.data-flow {
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    border-radius: var(--r-xl);
+    padding: 32px;
+    overflow-x: auto;
+}
+
+.df-columns {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr 60px 1fr;
+    gap: 0;
+    align-items: start;
+}
+
+.df-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.df-col-header {
+    padding: 8px 16px;
+    border-radius: var(--r-md);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.df-item {
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    font-size: .82rem;
+    font-weight: 500;
+    border: 1px solid;
+    text-align: center;
+}
+
+.df-arrow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding-top: 44px;
+}
+
+.df-arrow {
+    font-size: 1.4rem;
+    color: var(--accent-saffron);
+}
+
+.dfc-user .df-col-header {
+    background: rgba(29, 78, 216, .1);
+    color: #1D4ED8;
+}
+
+.dfc-user .df-item {
+    background: rgba(29, 78, 216, .05);
+    border-color: rgba(29, 78, 216, .2);
+    color: #1D4ED8;
+}
+
+.dfc-app .df-col-header {
+    background: rgba(232, 98, 10, .1);
+    color: var(--accent-saffron-dk);
+}
+
+.dfc-app .df-item {
+    background: rgba(232, 98, 10, .05);
+    border-color: rgba(232, 98, 10, .2);
+    color: var(--accent-saffron-dk);
+}
+
+.dfc-output .df-col-header {
+    background: rgba(21, 128, 61, .1);
+    color: #15803D;
+}
+
+.dfc-output .df-item {
+    background: rgba(21, 128, 61, .05);
+    border-color: rgba(21, 128, 61, .2);
+    color: #15803D;
+}
+
+/* ============================================================ */
+/*  SECTION 8 — FOOTER STYLES                                  */
+/* ============================================================ */
+.footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-lt);
+    padding: 64px 0 32px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.footer-brand-desc {
+    font-size: .87rem;
+    line-height: 1.7;
+    max-width: 280px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.footer-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-full);
+    background: var(--bg-card);
+    border: 1px solid var(--border-lt);
+    color: var(--text-muted);
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+}
+
+.footer-social-btn:hover {
+    border-color: var(--accent-saffron);
+    color: var(--accent-saffron);
+}
+
+.footer-col h4 {
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.footer-link {
+    display: block;
+    font-size: .87rem;
+    color: var(--text-muted);
+    padding: 5px 0;
+    transition: color .2s;
+    cursor: pointer;
+}
+
+.footer-link:hover {
+    color: var(--accent-saffron);
+}
+
+.footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid var(--border-lt);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-copy {
+    font-size: .82rem;
+    color: var(--text-muted);
+}
+
+.footer-disclaimer {
+    font-size: .78rem;
+    color: var(--text-muted);
+    max-width: 400px;
+    text-align: right;
+}
+
+/* ============================================================ */
+/*  SECTION 9 — RESPONSIVE MEDIA QUERIES                       */
+/* ============================================================ */
+@media (max-width:1024px) {
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .hero-subtitle {
+        max-width: 600px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .guidance-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .guidance-sidebar {
+        display: none;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .df-columns {
+        grid-template-columns: 1fr 40px 1fr 40px 1fr;
+    }
+}
+
+@media (max-width:768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-actions .lang-toggle {
+        display: none;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 24px 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-brand-desc {
+        max-width: 100%;
+    }
+
+    .footer-disclaimer {
+        text-align: left;
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-box {
+        border-radius: var(--r-xl) var(--r-xl) 0 0;
+        max-height: 95vh;
+        margin-top: auto;
+    }
+
+    .modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .word-breakdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .df-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .df-arrow-col {
+        display: none;
+    }
+}
+
+@media (max-width:480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .hero-ctas {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-ctas .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-header {
+        padding: 20px;
+    }
+
+    .practice-controls {
+        flex-direction: column;
+    }
+}
+
+/* HIDDEN/SHOW utilities */
+.hidden {
+    display: none !important;
+}
+
+.show {
+    display: flex !important;
+}
+
+.show-block {
+    display: block !important;
+}
+
+/* page sections */
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* no-results */
+.no-results {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-muted);
+}
+
+.no-results-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+/* highlight search */
+mark {
+    background: rgba(232, 98, 10, .2);
+    color: var(--text-primary);
+    border-radius: 2px;
+    padding: 0 2px;
+}
+
+/* ============================================================ */
+/*  SECTION 10 — DIAGRAM SPECIFIC EXTRAS                       */
+/* ============================================================ */
+.ai-flow-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    padding-left: 80px;
+}
+
+.ai-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-radius: var(--r-md);
+    border: 1.5px solid;
+    position: relative;
+}
+
+.ai-step::before {
+    content: attr(data-step);
+    position: absolute;
+    left: -68px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-full);
+    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-gold));
+    color: #fff;
+    font-weight: 800;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-step-connector {
+    position: absolute;
+    left: -46px;
+    top: 44px;
+    bottom: -12px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-saffron), var(--accent-gold));
+}
+
+.ai-step:last-child .ai-step-connector {
+    display: none;
+}
+
+.ai-step-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.ai-step-text strong {
+    display: block;
+    font-size: .88rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.ai-step-text span {
+    font-size: .8rem;
+    color: var(--text-muted);
+}
+
+.ai-s-input {
+    background: rgba(29, 78, 216, .05);
+    border-color: rgba(29, 78, 216, .2);
+}
+
+.ai-s-analyze {
+    background: rgba(232, 98, 10, .05);
+    border-color: rgba(232, 98, 10, .2);
+}
+
+.ai-s-match {
+    background: rgba(212, 175, 55, .06);
+    border-color: rgba(212, 175, 55, .25);
+}
+
+.ai-s-psych {
+    background: rgba(124, 58, 237, .05);
+    border-color: rgba(124, 58, 237, .2);
+}
+
+.ai-s-compose {
+    background: rgba(21, 128, 61, .05);
+    border-color: rgba(21, 128, 61, .2);
+}
+
+.ai-s-output {
+    background: rgba(139, 26, 26, .05);
+    border-color: rgba(139, 26, 26, .2);
+}
+
+</style></head><body>< !--============================================================-->< !-- SECTION 11 — NAVIGATION -->< !--============================================================--><nav id="navbar"><div class="glass" style="height:100%"><div class="container nav-inner">< !-- Logo --><div class="nav-logo" onclick="navigate('home')" style="cursor:pointer"><div class="nav-logo-icon">🕉️</div><div><span style="color:var(--accent-saffron)">Rig</span>Vani <div style="font-size:.62rem;font-weight:500;color:var(--text-muted);line-height:1;letter-spacing:.04em">ANCIENT WISDOM</div></div></div>< !-- Desktop Nav Links --><ul class="nav-links"><li><button class="nav-link active" onclick="navigate('home')" id="nav-home">Home</button></li><li><button class="nav-link" onclick="navigate('mantras')" id="nav-mantras">Mantras</button></li><li><button class="nav-link" onclick="navigate('guidance')" id="nav-guidance">Guidance</button></li><li><button class="nav-link" onclick="navigate('diagrams')" id="nav-diagrams">Diagrams</button></li><li><button class="nav-link" onclick="navigate('about')" id="nav-about">About</button></li></ul>< !-- Nav Actions --><div class="nav-actions"><div class="lang-toggle"><button class="lang-btn active" id="lang-en" onclick="setLang('en')">EN</button><button class="lang-btn" id="lang-hi" onclick="setLang('hi')">हि</button></div><button class="theme-btn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle dark mode">🌙</button><button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button></div></div></div></nav>< !-- Mobile nav drawer --><div class="mobile-nav" id="mobileNav"><button class="nav-link" onclick="navigate('home');toggleMobileNav()">🏠 Home</button><button class="nav-link" onclick="navigate('mantras');toggleMobileNav()">🕉️ Mantras</button><button class="nav-link" onclick="navigate('guidance');toggleMobileNav()">💬 Guidance</button><button class="nav-link" onclick="navigate('diagrams');toggleMobileNav()">📐 Diagrams</button><button class="nav-link" onclick="navigate('about');toggleMobileNav()">ℹ️ About</button><div class="divider"></div><div class="lang-toggle" style="align-self:flex-start"><button class="lang-btn active" id="lang-en-m" onclick="setLang('en')">English</button><button class="lang-btn" id="lang-hi-m" onclick="setLang('hi')">हिंदी</button></div></div>< !-- Toast container --><div class="toast-container" id="toastContainer"></div>< !--============================================================-->< !-- PAGE: HOME -->< !--============================================================--><div class="page-section active" id="page-home">< !--===HERO SECTION===--><section class="hero" id="hero"><div class="hero-bg"></div><div class="hero-orb hero-orb-1"></div><div class="hero-orb hero-orb-2"></div><div class="container hero-content w-full"><div class="hero-inner">< !-- Left: Text --><div><div class="hero-eyebrow anim-fade-up"><span>🕉️</span><span id="h-eyebrow">Vedic Wisdom Platform</span></div><h1 class="hero-title anim-fade-up delay-1"><span id="h-title-1">Ancient Wisdom</span><br><span class="hero-title-accent" id="h-title-2">for Modern Life</span></h1><p class="hero-subtitle anim-fade-up delay-2" id="h-subtitle">Discover the transformative power of Vedic mantras and receive thoughtful guidance rooted in Hindu philosophy and modern psychology. </p><div class="hero-ctas anim-fade-up delay-3"><button class="btn btn-primary btn-lg" onclick="navigate('mantras')"><span>🕉️</span><span id="h-cta1">Explore Mantras</span></button><button class="btn btn-secondary btn-lg" onclick="navigate('guidance')"><span>💬</span><span id="h-cta2">Get Guidance</span></button></div><p class="hero-note anim-fade-up delay-4"><span>✓</span><span id="h-note">Free forever. No account needed.</span></p></div>< !-- Right: Visual Card --><div class="hero-visual"><div style="position:relative;width:100%;max-width:380px"><div class="hero-card-main"><div class="hero-card-symbol">🕉️</div><div class="hero-card-mantra">ॐ भूर्भुवः स्वः<br>तत्सवितुर्वरेण्यं</div><div class="hero-card-trans">Om Bhur Bhuvaḥ Svaḥ<br>Tat Savitur Vareṇyaṃ</div><div class="hero-card-meaning">We meditate on the divine light of the Sun God. May that sacred radiance illuminate our minds. </div><div class="divider" style="margin:16px 0"></div><div style="display:flex;align-items:center;justify-content:space-between"><span class="badge badge-gold">☀️ Gayatri Mantra</span><span class="badge badge-saffron">Rigveda 3.62.10</span></div></div><div class="hero-float-badge b1"><span>📚</span><span>8 Mantras Available</span></div><div class="hero-float-badge b2"><span>🌟</span><span>AI-Powered Guidance</span></div></div></div></div></div></section>< !--===STATS BAR===--><section style="padding:0 0 80px"><div class="container"><div class="stats-bar anim-fade-up"><div class="stat-item"><div class="stat-number">8+</div><div class="stat-label" id="stat1">Sacred Mantras</div></div><div class="stat-item"><div class="stat-number">12+</div><div class="stat-label" id="stat2">Scripture References</div></div><div class="stat-item"><div class="stat-number">2</div><div class="stat-label" id="stat3">Languages</div></div><div class="stat-item"><div class="stat-number">∞</div><div class="stat-label" id="stat4">Free Always</div></div></div></div></section>< !--===FEATURES SECTION===--><section class="section" style="padding-top:0"><div class="container"><div class="section-header"><div class="section-eyebrow" id="feat-eyebrow">What We Offer</div><h2 id="feat-title">Everything You Need to Grow</h2><p id="feat-subtitle">A gentle bridge between timeless wisdom and your present moment</p></div><div class="features-grid"><div class="feature-card anim-fade-up delay-1"><div class="feature-icon">📿</div><div class="feature-title" id="f1-title">Learn Sacred Mantras</div><p class="feature-desc" id="f1-desc">Explore mantras with Sanskrit text,
+pronunciation guides,
+word-by-word meanings,
+and audio support for authentic practice.</p></div><div class="feature-card anim-fade-up delay-2"><div class="feature-icon">🤖</div><div class="feature-title" id="f2-title">AI-Powered Guidance</div><p class="feature-desc" id="f2-desc">Share your concerns and receive thoughtful guidance rooted in Hindu scriptures and modern psychological insights.</p></div><div class="feature-card anim-fade-up delay-3"><div class="feature-icon">🔄</div><div class="feature-title" id="f3-title">Practice & Memorize</div><p class="feature-desc" id="f3-desc">Use our repeat practice mode to memorize mantras at your own pace with gentle counting and encouragement.</p></div><div class="feature-card anim-fade-up delay-4"><div class="feature-icon">📖</div><div class="feature-title" id="f4-title">Deep Understanding</div><p class="feature-desc" id="f4-desc">Go beyond surface meanings — explore the philosophical depth and psychological parallels behind every mantra and verse.</p></div></div></div></section>< !--===FEATURED MANTRAS PREVIEW===--><section class="section" style="background:var(--bg-secondary);padding:80px 0"><div class="container"><div class="section-header"><div class="section-eyebrow" id="fp-eyebrow">Start Your Journey</div><h2 id="fp-title">Featured Mantras</h2><p id="fp-subtitle">Begin with these foundational sacred chants</p></div><div class="grid-3" id="featuredMantraCards">< !-- Rendered by JS --></div><div style="text-align:center;margin-top:36px"><button class="btn btn-primary" onclick="navigate('mantras')"><span id="fp-cta">View All Mantras</span>→ </button></div></div></section>< !--===HOW IT WORKS===--><section class="section"><div class="container"><div class="section-header"><div class="section-eyebrow">How It Works</div><h2>Simple. Calm. Transformative.</h2></div><div class="grid-3"><div style="text-align:center;padding:28px"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-saffron),var(--accent-gold));color:#fff;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 6px 20px rgba(232,98,10,.3)">1</div><h3 style="margin-bottom:10px">Choose Your Path</h3><p style="font-size:.9rem">Browse mantras by category or describe your situation in the guidance chat</p></div><div style="text-align:center;padding:28px"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-saffron),var(--accent-gold));color:#fff;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 6px 20px rgba(232,98,10,.3)">2</div><h3 style="margin-bottom:10px">Learn & Understand</h3><p style="font-size:.9rem">Read Sanskrit,
+transliteration,
+word meanings,
+and philosophical explanations</p></div><div style="text-align:center;padding:28px"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent-saffron),var(--accent-gold));color:#fff;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 6px 20px rgba(232,98,10,.3)">3</div><h3 style="margin-bottom:10px">Practice Daily</h3><p style="font-size:.9rem">Use practice mode to build a consistent routine and watch transformation unfold</p></div></div></div></section></div>< !-- /page-home -->< !--============================================================-->< !-- PAGE: MANTRAS -->< !--============================================================--><div class="page-section" id="page-mantras">< !-- Page Hero --><div class="page-hero"><div class="container"><div class="badge badge-saffron" style="margin-bottom:16px">🕉️ Sacred Library</div><h1 id="mp-title">Sacred Mantras</h1><p id="mp-subtitle">Explore Vedic mantras with pronunciation,
+meaning,
+and practice</p></div></div><div class="container section-sm">< !-- Search+Filter --><div class="search-filter-bar"><div class="search-wrap"><span class="search-icon">🔍</span><input class="input" type="text" id="mantraSearch"
+placeholder="Search mantras..." oninput="filterMantras()" /></div><div class="filter-tags" id="categoryFilters">< !-- Rendered by JS --></div></div>< !-- Results count --><div style="margin-bottom:20px;font-size:.85rem;color:var(--text-muted)" id="resultsCount"></div>< !-- Cards Grid --><div class="mantras-grid" id="mantrasGrid">< !-- Rendered by JS --></div>< !-- No results --><div class="no-results hidden" id="noResults"><div class="no-results-icon">🔍</div><p>No mantras found. Try a different search term.</p></div></div></div>< !-- /page-mantras -->< !--============================================================-->< !-- PAGE: GUIDANCE -->< !--============================================================--><div class="page-section" id="page-guidance"><div style="padding-top:calc(var(--nav-h) + 24px); padding-bottom:24px"><div class="container"><div style="margin-bottom:24px"><h1 id="gp-title">Seek Guidance</h1><p id="gp-subtitle">Share what's on your mind. Receive wisdom from Hindu scriptures and modern psychology.</p>
+ </div><div class="guidance-layout">< !-- Sidebar --><div class="guidance-sidebar"><div><h3 id="gs-title" style="margin-bottom:12px">Explore Questions</h3><div id="suggestedQuestions" style="display:flex;flex-direction:column;gap:8px">< !-- Rendered by JS --></div></div><div class="divider" style="margin:0"></div><div><h3 style="margin-bottom:12px">Your Bookmarks</h3><div id="bookmarksList" style="font-size:.85rem;color:var(--text-muted)">No bookmarks yet. Save mantras from the Mantras page. </div></div><div class="divider" style="margin:0"></div><div><h3 style="margin-bottom:8px">Disclaimer</h3><p style="font-size:.78rem;color:var(--text-muted);line-height:1.6" id="gp-disc">This guidance is for reflection and inspiration. For serious mental health concerns,
+please consult a qualified professional. </p></div></div>< !-- Chat --><div class="chat-container">< !-- Chat Header --><div class="chat-header"><div class="chat-header-info"><div class="chat-avatar">🕉️</div><div><div style="font-weight:700;font-size:.95rem">RigVani Wisdom</div><div class="chat-status"><div class="chat-dot"></div><span id="chat-status-text">Ready to guide</span></div></div></div><div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" onclick="clearChat()" id="clear-chat-btn">🗑️ <span id="cc-label">Clear</span></button></div></div>< !-- Messages Area --><div class="chat-messages" id="chatMessages">< !-- Welcome state rendered by JS --></div>< !-- Input Area --><div class="chat-input-area"><div class="chat-input-wrap"><textarea class="chat-textarea" id="chatInput" rows="1"
+placeholder="What is troubling you? Describe your situation..."
+onkeydown="handleChatKey(event)"
+oninput="autoResizeTextarea(this)"></textarea><button class="chat-send-btn" onclick="sendMessage()" id="sendBtn">➤</button></div><div class="chat-disclaimer" id="chat-disc">🙏 Guidance for reflection only · Not a substitute for professional help </div></div></div></div></div></div></div>< !-- /page-guidance -->< !--============================================================-->< !-- PAGE: DIAGRAMS -->< !--============================================================--><div class="page-section" id="page-diagrams"><div class="page-hero"><div class="container"><div class="badge badge-saffron" style="margin-bottom:16px">📐 Architecture</div><h1>System Diagrams</h1><p>Visual overview of RigVani's architecture, data flow, component tree, and AI pipeline</p>
+ </div></div><div class="container diagrams-page">< !-- ── DIAGRAM 1: ARCHITECTURE ── --><div class="diagram-section"><h3>1. Application Architecture <span>Layered View</span></h3><div class="arch-diagram"><div class="arch-layers"><div class="arch-layer layer-ui"><div class="arch-layer-label">🖥️ UI Layer — Pages & Views</div><div class="arch-layer-boxes"><div class="arch-box">🏠 Home Page</div><div class="arch-box">📿 Mantras Page</div><div class="arch-box">💬 Guidance Page</div><div class="arch-box">📐 Diagrams Page</div><div class="arch-box">ℹ️ About Page</div></div></div><div class="arch-arrow">↕</div><div class="arch-layer layer-state"><div class="arch-layer-label">⚙️ State & Logic Layer</div><div class="arch-layer-boxes"><div class="arch-box">🌍 Language Context (EN/HI)</div><div class="arch-box">🌙 Theme Context (Light/Dark)</div><div class="arch-box">🔖 Bookmark State</div><div class="arch-box">🧭 Router / Navigation</div><div class="arch-box">🔍 Search & Filter</div></div></div><div class="arch-arrow">↕</div><div class="arch-layer layer-service"><div class="arch-layer-label">🔌 Service Layer</div><div class="arch-layer-boxes"><div class="arch-box">🤖 AI Service (Mock → API)</div><div class="arch-box">🔊 Audio Engine (Web Audio)</div><div class="arch-box">💾 LocalStorage Persistence</div><div class="arch-box">🌐 HTTP Client (Future)</div></div></div><div class="arch-arrow">↕</div><div class="arch-layer layer-data"><div class="arch-layer-label">🗄️ Data Layer</div><div class="arch-layer-boxes"><div class="arch-box">📜 mantras.js</div><div class="arch-box">📚 scriptures.js</div><div class="arch-box">🌐 translations.js</div><div class="arch-box">🧠 AI Responses</div><div class="arch-box">🏷️ categories.js</div></div></div></div></div></div>< !-- ── DIAGRAM 2: USER FLOW ── --><div class="diagram-section"><h3>2. User Flow <span>Navigation Paths</span></h3><div class="flow-diagram">< !-- Entry --><div class="flow-row" style="margin-bottom:8px"><div class="flow-node"><div class="flow-box flow-box-primary">👤 User Visits RigVani</div><div class="flow-label">Entry Point</div></div></div><div class="flow-v-arrow">↓</div>< !-- Homepage --><div class="flow-row" style="margin-bottom:8px"><div class="flow-node"><div class="flow-box flow-box-secondary">🏠 Homepage<br><small style="font-weight:400;font-size:.72rem">Hero · Features · Preview</small></div></div></div><div class="flow-v-arrow">↓</div>< !-- Branch --><div style="display:flex;gap:40px;justify-content:center;align-items:flex-start;margin-bottom:8px"><div class="flow-node"><div class="flow-box flow-box-action">📿 Explore Mantras</div><div class="flow-v-arrow">↓</div><div class="flow-box flow-box-secondary">Filter · Search · Browse</div><div class="flow-v-arrow">↓</div><div class="flow-box flow-box-secondary">Open Mantra Card</div><div class="flow-v-arrow">↓</div><div class="flow-box flow-box-secondary">View Sanskrit · Meaning</div><div class="flow-v-arrow">↓</div><div class="flow-box flow-box-result">🔖 Bookmark+Practice</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:0;padding-top:18px"><div style="font-size:2rem;color:var(--border-md)">⬦</div><div style="font-size:.75rem;color:var(--text-muted);margin-top:4px">OR</div></div><div class="flow-node"><div class="flow-box flow-box-action">💬 Get AI Guidance</div><div class="flow-v-arrow">↓</div><div class="flow-box flow-box-secondary">Type Problem / Question</div><div class="flow-v-arrow">↓</div><div class="flow-box flow-box-secondary">AI Analyzes Context</div><div class="flow-v-arrow">↓</div><div class="flow-box flow-box-secondary">Match Scripture+Mantra</div><div class="flow-v-arrow">↓</div><div class="flow-box flow-box-result">✨ Structured Response</div></div></div><div class="flow-v-arrow">↓</div><div class="flow-row"><div class="flow-node"><div class="flow-box flow-box-primary">🌱 Ongoing Practice & Growth</div></div></div></div></div>< !-- ── DIAGRAM 3: COMPONENT TREE ── --><div class="diagram-section"><h3>3. Component Tree <span>UI Hierarchy</span></h3><div class="comp-tree"><div class="tree-node"><span class="tree-connector"></span><span class="tree-chip tc-context">🌐 App Root</span></div><div class="tree-node"><span class="tree-connector">├─ </span><span class="tree-chip tc-context">🌙 ThemeProvider</span></div><div class="tree-node"><span class="tree-connector">├─ </span><span class="tree-chip tc-context">🌍 LanguageProvider</span></div><div class="tree-node"><span class="tree-connector">├─ </span><span class="tree-chip tc-context">🔖 BookmarkProvider</span></div><div class="tree-node" style="margin-top:8px"><span class="tree-connector">├─ </span><span class="tree-chip tc-layout">🧭 Navbar</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">Logo</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">NavLinks</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">LanguageToggle</span></div><div class="tree-node"><span class="tree-connector">│ └─ </span><span class="tree-chip tc-feature">ThemeToggle</span></div><div class="tree-node" style="margin-top:8px"><span class="tree-connector">├─ </span><span class="tree-chip tc-page">🏠 HomePage</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">HeroSection</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">StatsBar</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">FeaturesSection</span></div><div class="tree-node"><span class="tree-connector">│ └─ </span><span class="tree-chip tc-feature">FeaturedMantras</span></div><div class="tree-node" style="margin-top:8px"><span class="tree-connector">├─ </span><span class="tree-chip tc-page">📿 MantraPage</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">SearchBar</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">FilterBar (CategoryTags)</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">MantraGrid → MantraCard ×n</span></div><div class="tree-node"><span class="tree-connector">│ └─ </span><span class="tree-chip tc-feature">MantraModal</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-service">AudioPlayer</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">WordBreakdown</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">MeaningTabs (Simple|Deep)</span></div><div class="tree-node"><span class="tree-connector">│ └─ </span><span class="tree-chip tc-service">PracticeMode</span></div><div class="tree-node" style="margin-top:8px"><span class="tree-connector">├─ </span><span class="tree-chip tc-page">💬 GuidancePage</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">SuggestedQuestions</span></div><div class="tree-node"><span class="tree-connector">│ ├─ </span><span class="tree-chip tc-feature">ChatInterface</span></div><div class="tree-node"><span class="tree-connector">│ │ ├─ </span><span class="tree-chip tc-feature">MessageList</span></div><div class="tree-node"><span class="tree-connector">│ │ │ ├─ </span><span class="tree-chip tc-feature">UserMessage</span></div><div class="tree-node"><span class="tree-connector">│ │ │ └─ </span><span class="tree-chip tc-service">AIMessage (ResponseCards)</span></div><div class="tree-node"><span class="tree-connector">│ │ └─ </span><span class="tree-chip tc-feature">InputArea</span></div><div class="tree-node"><span class="tree-connector">│ └─ </span><span class="tree-chip tc-context">BookmarksSidebar</span></div><div class="tree-node" style="margin-top:8px"><span class="tree-connector">├─ </span><span class="tree-chip tc-page">📐 DiagramsPage</span></div><div class="tree-node"><span class="tree-connector">├─ </span><span class="tree-chip tc-page">ℹ️ AboutPage</span></div><div class="tree-node" style="margin-top:8px"><span class="tree-connector">└─ </span><span class="tree-chip tc-layout">🦶 Footer</span></div></div></div>< !-- ── DIAGRAM 4: DATA FLOW ── --><div class="diagram-section"><h3>4. Data Flow <span>Input → Process → Output</span></h3><div class="data-flow"><div class="df-columns"><div class="df-col dfc-user"><div class="df-col-header">👤 User Input</div><div class="df-item">Types a problem or question</div><div class="df-item">Selects a suggested question</div><div class="df-item">Browses mantra categories</div><div class="df-item">Filters by emotion / tag</div><div class="df-item">Opens mantra card</div></div><div class="df-arrow-col"><div class="df-arrow">→</div><div class="df-arrow">→</div><div class="df-arrow">→</div><div class="df-arrow">→</div><div class="df-arrow">→</div></div><div class="df-col dfc-app"><div class="df-col-header">⚙️ App Processing</div><div class="df-item">Emotion detection algorithm</div><div class="df-item">Keyword → Scripture matcher</div><div class="df-item">Category filter engine</div><div class="df-item">Search index lookup</div><div class="df-item">Modal state manager</div></div><div class="df-arrow-col"><div class="df-arrow">→</div><div class="df-arrow">→</div><div class="df-arrow">→</div><div class="df-arrow">→</div><div class="df-arrow">→</div></div><div class="df-col dfc-output"><div class="df-col-header">✨ Output</div><div class="df-item">Structured 5-part AI response</div><div class="df-item">Cited scripture+verse</div><div class="df-item">Filtered mantra grid</div><div class="df-item">Matching mantra cards</div><div class="df-item">Full mantra detail modal</div></div></div></div></div>< !-- ── DIAGRAM 5: AI PIPELINE ── --><div class="diagram-section"><h3>5. AI Guidance Pipeline <span>Step-by-Step</span></h3><div class="arch-diagram"><div class="ai-flow-diagram"><div class="ai-step ai-s-input" data-step="1"><div class="ai-step-connector"></div><div class="ai-step-icon">📝</div><div class="ai-step-text"><strong>User Input Received</strong><span>Text message from chat input field</span></div></div><div class="ai-step ai-s-analyze" data-step="2"><div class="ai-step-connector"></div><div class="ai-step-icon">🧠</div><div class="ai-step-text"><strong>Emotion Detection</strong><span>Regex+keyword analysis → detects: anxiety,
+grief,
+anger,
+loneliness,
+confusion,
+self-doubt,
+relationship,
+purpose</span></div></div><div class="ai-step ai-s-match" data-step="3"><div class="ai-step-connector"></div><div class="ai-step-icon">📚</div><div class="ai-step-text"><strong>Scripture Matching</strong><span>Keyword → verse database lookup across Bhagavad Gita,
+Upanishads,
+Vedas</span></div></div><div class="ai-step ai-s-psych" data-step="4"><div class="ai-step-connector"></div><div class="ai-step-icon">🔬</div><div class="ai-step-text"><strong>Psychology Layer</strong><span>Maps emotion to research-backed principle: ACT,
+CBT,
+Logotherapy,
+Mindfulness,
+Self-Compassion</span></div></div><div class="ai-step ai-s-compose" data-step="5"><div class="ai-step-connector"></div><div class="ai-step-icon">✍️</div><div class="ai-step-text"><strong>Response Composition</strong><span>Assembles 5 structured sections: Interpretation · Scripture · Psychology · Advice · Mantra Practice</span></div></div><div class="ai-step ai-s-output" data-step="6"><div class="ai-step-icon">🌟</div><div class="ai-step-text"><strong>Rendered to User</strong><span>Color-coded response cards displayed in chat with Sanskrit mantra suggestion</span></div></div></div></div></div>< !-- ── DIAGRAM 6: COLOR PALETTE ── --><div class="diagram-section"><h3>6. Design System <span>Color Palette & Typography</span></h3><div class="arch-diagram"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-bottom:32px"><div style="border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border-lt)"><div style="height:80px;background:#E8620A"></div><div style="padding:12px;font-size:.78rem"><strong>Saffron</strong><br><span style="color:var(--text-muted)">#E8620A — Primary</span></div></div><div style="border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border-lt)"><div style="height:80px;background:#D4AF37"></div><div style="padding:12px;font-size:.78rem"><strong>Gold</strong><br><span style="color:var(--text-muted)">#D4AF37 — Accent</span></div></div><div style="border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border-lt)"><div style="height:80px;background:#FDFAF5"></div><div style="padding:12px;font-size:.78rem"><strong>Cream</strong><br><span style="color:var(--text-muted)">#FDFAF5 — Background</span></div></div><div style="border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border-lt)"><div style="height:80px;background:#2C1810"></div><div style="padding:12px;font-size:.78rem"><strong>Charcoal</strong><br><span style="color:var(--text-muted)">#2C1810 — Text</span></div></div><div style="border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border-lt)"><div style="height:80px;background:#0F0A06"></div><div style="padding:12px;font-size:.78rem"><strong>Dark BG</strong><br><span style="color:var(--text-muted)">#0F0A06 — Night</span></div></div><div style="border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border-lt)"><div style="height:80px;background:#8B1A1A"></div><div style="padding:12px;font-size:.78rem"><strong>Crimson</strong><br><span style="color:var(--text-muted)">#8B1A1A — Devotion</span></div></div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px"><div style="padding:20px;background:var(--bg-secondary);border-radius:var(--r-md);border:1px solid var(--border-lt)"><div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Sans-Serif</div><div style="font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:4px">Inter 700</div><div style="font-family:'Inter',sans-serif;font-size:.9rem;color:var(--text-secondary)">For UI,
+headings,
+body text</div></div><div style="padding:20px;background:var(--bg-secondary);border-radius:var(--r-md);border:1px solid var(--border-lt)"><div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Serif</div><div style="font-family:'Crimson Pro',serif;font-size:1.15rem;font-style:italic;margin-bottom:4px">Crimson Pro</div><div style="font-family:'Crimson Pro',serif;font-size:.9rem;color:var(--text-secondary)">For transliterations,
+quotes</div></div><div style="padding:20px;background:var(--bg-secondary);border-radius:var(--r-md);border:1px solid var(--border-lt)"><div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Devanagari</div><div style="font-family:'Noto Sans Devanagari',serif;font-size:1.15rem;color:var(--accent-saffron-dk);margin-bottom:4px">नोटो देवनागरी</div><div style="font-size:.9rem;color:var(--text-secondary)">For Sanskrit & Hindi text</div></div></div></div></div></div></div>< !-- /page-diagrams -->< !--============================================================-->< !-- PAGE: ABOUT -->< !--============================================================--><div class="page-section" id="page-about"><div class="about-hero"><div class="container"><div class="badge badge-saffron" style="margin-bottom:16px">🙏 Our Story</div><h1 id="ap-title">About RigVani</h1><p style="max-width:520px;margin:16px auto 0;font-size:1.05rem" id="ap-sub">A free platform dedicated to making Vedic wisdom accessible and applicable to everyday modern life. </p></div></div><div class="container section"><div class="about-grid" style="margin-bottom:48px"><div class="about-card card-accent-line"><span class="about-card-icon">🎯</span><h3 id="ap-m-title" style="margin-bottom:12px">Our Mission</h3><p id="ap-m-text">RigVani exists to make the timeless wisdom of Vedic and Hindu philosophical traditions accessible to everyone — in a form that is clear,
+modern,
+and practically applicable to real-life challenges.</p><p style="margin-top:12px">We believe that spiritual wisdom and psychological science are not opposites but deeply complementary — two lenses on the same truth of human flourishing.</p></div><div class="about-card card-accent-line"><span class="about-card-icon">🌿</span><h3 id="ap-p-title" style="margin-bottom:12px">Our Philosophy</h3><p id="ap-p-text">The insights of the Upanishads,
+Bhagavad Gita,
+and Vedas have remarkable parallels with contemporary psychology,
+neuroscience,
+and mindfulness research. We present both in dialogue.</p><p style="margin-top:12px">We honor tradition without rigidity,
+and present wisdom without dogma. Every seeker is welcome here.</p></div></div>< !-- Scripture Sources --><div style="margin-bottom:48px"><h2 style="margin-bottom:28px;text-align:center">Our Scripture Sources</h2><div class="scripture-timeline"><div class="scripture-item"><div class="scripture-icon">📖</div><div><div class="scripture-name">Rigveda</div><div class="scripture-desc">The oldest of the four Vedas,
+containing 1,
+028 hymns. Source of the Gayatri and Mahamrityunjaya mantras.</div></div></div><div class="scripture-item"><div class="scripture-icon">📗</div><div><div class="scripture-name">Bhagavad Gita</div><div class="scripture-desc">700 verses of dialogue between Krishna and Arjuna covering duty,
+devotion,
+knowledge,
+and the nature of reality.</div></div></div><div class="scripture-item"><div class="scripture-icon">📘</div><div><div class="scripture-name">Upanishads</div><div class="scripture-desc">The philosophical heart of the Vedic tradition — 108 texts exploring consciousness,
+self,
+and the nature of Brahman.</div></div></div><div class="scripture-item"><div class="scripture-icon">📙</div><div><div class="scripture-name">Ramcharitmanas</div><div class="scripture-desc">Tulsidas's retelling of the Ramayana in Awadhi, source of the beloved Hanuman Chalisa.</div>
+ </div></div></div></div>< !-- Disclaimer --><div class="disclaimer-box"><div class="disclaimer-icon">⚠️</div><div><h3 id="ap-d-title" style="margin-bottom:10px">Important Disclaimer</h3><p id="ap-d-text" style="font-size:.9rem;line-height:1.75">RigVani provides educational and inspirational content rooted in Hindu philosophy. The AI guidance system offers perspectives for personal reflection — it is <strong>NOT</strong>a substitute for professional mental health support,
+medical advice,
+or qualified spiritual direction. If you are experiencing a mental health crisis,
+please reach out to a qualified mental health professional or crisis helpline. </p></div></div></div></div>< !-- /page-about -->< !--============================================================-->< !-- MANTRA DETAIL MODAL -->< !--============================================================--><div class="modal-overlay hidden" id="mantraModal" onclick="closeMantraModal(event)"><div class="modal-box" onclick="event.stopPropagation()"><div class="modal-header"><div style="flex:1"><span class="mantra-modal-emoji" id="modal-emoji">🕉️</span><div class="mantra-modal-title" id="modal-title"></div><div class="mantra-modal-source" id="modal-source"></div><div class="mantra-modal-badges" id="modal-badges"></div></div><div style="display:flex;gap:8px;flex-shrink:0"><button class="btn-icon" id="modal-bookmark-btn" onclick="toggleModalBookmark()" title="Bookmark">🔖</button><button class="modal-close" onclick="closeMantraModal()">✕</button></div></div><div class="modal-body">< !-- Audio Player --><div class="audio-player" id="audioPlayer"><button class="audio-play-btn" onclick="toggleAudio()" id="audioBtn">▶</button><div class="audio-waveform" id="waveform"></div><div class="audio-time" id="audioTime">0:00</div></div><div class="audio-note">🎵 Authentic audio coming soon. Use this as a visual aid while chanting.</div>< !-- Sanskrit Text --><div style="margin:24px 0"><div class="mantra-full-sanskrit" id="modal-sanskrit"></div><div class="mantra-transliteration" id="modal-trans"></div></div>< !-- Meaning Tabs --><div style="margin-bottom:20px"><div class="tabs" id="meaningTabs"><button class="tab-btn active" onclick="switchMeaningTab('simple')">Simple</button><button class="tab-btn" onclick="switchMeaningTab('deep')">Deep Dive</button><button class="tab-btn" onclick="switchMeaningTab('words')">Word-by-Word</button></div></div><div id="tab-simple"><div class="meaning-box"><h4>Meaning</h4><p id="modal-meaning-simple"></p></div></div><div id="tab-deep" class="hidden"><div class="meaning-box"><h4>Deep Exploration</h4><p id="modal-meaning-deep"></p></div></div><div id="tab-words" class="hidden"><div class="word-breakdown-grid" id="wordBreakdownGrid"></div></div>< !-- Benefits --><div style="margin:24px 0"><h4 style="font-size:.85rem;font-weight:700;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px">Benefits</h4><div class="benefits-grid" id="modal-benefits"></div></div>< !-- Best Time & Reps --><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px"><div class="meaning-box" style="margin:0"><h4>Best Time</h4><p id="modal-best-time"></p></div><div class="meaning-box" style="margin:0"><h4>Repetitions</h4><p id="modal-reps"></p></div></div>< !-- Practice Mode --><div class="practice-mode" id="practiceSection"><div style="font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-saffron);margin-bottom:8px">Practice Mode</div><div class="practice-tap" id="practiceSanskrit"></div><div class="practice-counter" id="practiceCounter">0</div><div class="practice-target" id="practiceTarget"></div><div class="progress-bar" style="margin-bottom:20px"><div class="progress-fill" id="practiceProg" style="width:0%"></div></div><div class="practice-controls"><button class="btn btn-primary" onclick="tapPractice()">🙏 Count Repetition</button><button class="btn btn-secondary btn-sm" onclick="resetPractice()">↺ Reset</button></div><div id="practiceDone" class="hidden" style="margin-top:16px;font-size:1rem;font-weight:600;color:var(--accent-saffron)">🎉 Well done ! You have completed your practice. </div></div>< !-- Share/Copy --><div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-ghost btn-sm" onclick="copyMantra()">📋 Copy Mantra</button><button class="btn btn-secondary btn-sm" onclick="navigate('guidance')">💬 Ask for Guidance</button></div></div></div></div>< !--============================================================-->< !-- FOOTER -->< !--============================================================--><footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="footer-brand-logo"><div class="nav-logo-icon" style="width:32px;height:32px;font-size:1rem">🕉️</div><span><span style="color:var(--accent-saffron)">Rig</span>Vani</span></div><p class="footer-brand-desc" id="f-desc">A free platform dedicated to making Vedic wisdom accessible and applicable to everyday life.</p><div class="footer-social"><button class="footer-social-btn" title="Share">📤</button><button class="footer-social-btn" title="Star">⭐</button><button class="footer-social-btn" title="Contribute">❤️</button></div></div><div class="footer-col"><h4 id="f-quick">Quick Links</h4><button class="footer-link" onclick="navigate('home')">Home</button><button class="footer-link" onclick="navigate('mantras')">Mantras</button><button class="footer-link" onclick="navigate('guidance')">Guidance</button><button class="footer-link" onclick="navigate('diagrams')">Diagrams</button><button class="footer-link" onclick="navigate('about')">About</button></div><div class="footer-col"><h4>Scriptures</h4><span class="footer-link">Rigveda</span><span class="footer-link">Bhagavad Gita</span><span class="footer-link">Upanishads</span><span class="footer-link">Ramcharitmanas</span><span class="footer-link">Yajurveda</span></div><div class="footer-col"><h4 id="f-legal">Legal</h4><span class="footer-link">Privacy Policy</span><span class="footer-link">Terms of Use</span><span class="footer-link">Disclaimer</span><span class="footer-link" onclick="navigate('about')">About Us</span></div></div><div class="footer-bottom"><p class="footer-copy" id="f-copy">© 2024 RigVani. Made with 🙏 for seekers everywhere.</p><p class="footer-disclaimer" id="f-disc">RigVani is an educational platform. Content is for personal reflection only,
+not a substitute for professional guidance.</p></div></div></footer>< !--============================================================-->< !-- SECTION 12 — ALL JAVASCRIPT -->< !--============================================================--><script>
+
+/* ============================================================
+   12A. DATA — MANTRAS DATABASE
+   ============================================================ */
+const MANTRAS=[ {
+
+    id:"gayatri",
+    title:"Gayatri Mantra",
+    titleHi:"गायत्री मंत्र",
+    category:"wisdom",
+    icon:"☀️",
+    source:"Rigveda 3.62.10",
+    sourceHi:"ऋग्वेद ३.६२.१०",
+    deity:"Savitar (Sun God)",
+    deityHi:"सवितृ (सूर्य देव)",
+    difficulty:"beginner",
+    bestTime:"Sunrise, Noon, Sunset",
+    bestTimeHi:"सूर्योदय, दोपहर, सूर्यास्त",
+    reps:3,
+    benefits:["Clarity of mind",
+    "Spiritual awakening",
+    "Wisdom",
+    "Positive energy"],
+    benefitsHi:["मानसिक स्पष्टता",
+    "आध्यात्मिक जागृति",
+    "ज्ञान",
+    "सकारात्मक ऊर्जा"],
+    tags:["meditation",
+    "morning",
+    "wisdom",
+    "light"],
+    sanskrit:"ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि\nधियो यो नः प्रचोदयात्",
+    trans:"Om Bhur Bhuvaḥ Svaḥ\nTat Savitur Vareṇyaṃ\nBhargo Devasya Dhīmahi\nDhiyo Yo Naḥ Prachodayāt",
+    meaningSimple:"We meditate on the divine light of the Sun God. May that sacred radiance illuminate our minds and guide our intellect toward the righteous path.",
+    meaningSimpleHi:"हम सूर्य देव के दिव्य प्रकाश का ध्यान करते हैं। वह प्रकाश हमारी बुद्धि को प्रकाशित करे।",
+    meaningDeep:"The Gayatri Mantra is one of the most revered hymns in the Vedic tradition. On a deeper level, it is not merely a prayer to the physical sun but a meditation on the divine consciousness that illuminates all of existence. 'Bhur Bhuvah Svah' represents the three realms — physical, subtle, and causal. This mantra asks that the same divine intelligence governing the cosmos also governs our individual minds. It is a declaration that our intellect (dhiyo) is not separate from cosmic intelligence but an expression of it. Modern neuroscience confirms that chanting activates the vagus nerve, reducing cortisol and increasing parasympathetic activity.",
+    words:[ {
+        s: "ॐ", r:"Om", m:"Universal consciousness", mHi:"परम चेतना"
+    }
+
+    ,
+    {
+    s: "भूर्", r:"Bhur", m:"Physical plane / Earth", mHi:"भूलोक"
+}
+
+,
+{
+s: "भुवः", r:"Bhuvaḥ", m:"Astral / atmosphere", mHi:"अंतरिक्ष"
+}
+
+,
+{
+s: "स्वः", r:"Svaḥ", m:"Celestial / heavens", mHi:"स्वर्ग"
+}
+
+,
+{
+s: "तत्", r:"Tat", m:"That divine essence", mHi:"वह परम तत्व"
+}
+
+,
+{
+s: "सवितुर्", r:"Savitur", m:"Of the Sun / illuminator", mHi:"सूर्य का"
+}
+
+,
+{
+s: "वरेण्यम्", r:"Vareṇyam", m:"Worthy of worship", mHi:"वरण योग्य"
+}
+
+,
+{
+s: "भर्गः", r:"Bhargo", m:"Divine radiance / light", mHi:"दिव्य प्रकाश"
+}
+
+,
+{
+s: "देवस्य", r:"Devasya", m:"Of the divine", mHi:"देव का"
+}
+
+,
+{
+s: "धीमहि", r:"Dhīmahi", m:"We meditate upon", mHi:"हम ध्यान करते हैं"
+}
+
+,
+{
+s: "धियो", r:"Dhiyo", m:"Intellect / understanding", mHi:"बुद्धि"
+}
+
+,
+{
+s: "यो", r:"Yo", m:"Who / which", mHi:"जो"
+}
+
+,
+{
+s: "नः", r:"Naḥ", m:"Our", mHi:"हमारी"
+}
+
+,
+{
+s: "प्रचोदयात्", r:"Prachodayāt", m:"May inspire / enlighten", mHi:"प्रेरित करे"
+}
+
+,
+]
+}
+
+,
+{
+
+id:"mahamrityunjaya",
+title:"Mahamrityunjaya Mantra",
+titleHi:"महामृत्युंजय मंत्र",
+category:"healing",
+icon:"🔱",
+source:"Rigveda 7.59.12",
+sourceHi:"ऋग्वेद ७.५९.१२",
+deity:"Lord Shiva",
+deityHi:"भगवान शिव",
+difficulty:"intermediate",
+bestTime:"Morning & Evening",
+bestTimeHi:"प्रातः और सायं",
+reps:108,
+benefits:["Healing",
+"Protection from fear",
+"Inner strength",
+"Liberation from suffering"],
+benefitsHi:["उपचार",
+"भय से मुक्ति",
+"आंतरिक शक्ति",
+"दुःख से मुक्ति"],
+tags:["healing",
+"protection",
+"shiva",
+"health"],
+sanskrit:"ॐ त्र्यम्बकं यजामहे\nसुगन्धिं पुष्टिवर्धनम्\nउर्वारुकमिव बन्धनात्\nमृत्योर्मुक्षीय माऽमृतात्",
+trans:"Om Tryambakaṃ Yajāmahe\nSugandhiṃ Puṣṭivardhanam\nUrvārukamiva Bandhanāt\nMṛtyormukṣīya Māmṛtāt",
+meaningSimple:"We worship the three-eyed Lord Shiva, who nourishes all beings. May He liberate us from death and suffering as naturally as a ripe fruit falls from the vine — and lead us to immortality (moksha).",
+meaningSimpleHi:"हम त्रिनेत्र शिव की पूजा करते हैं। जैसे पका फल स्वाभाविक रूप से गिरता है, वैसे हमें मृत्यु से मुक्त करें।",
+meaningDeep:"This profound mantra addresses the deepest human fear: death and suffering. The metaphor of the cucumber (urvaruka) detaching from the vine is remarkably psychological — it suggests liberation without struggle, a natural release. The mantra is not asking to avoid physical death but to transcend the fear of death itself. 'Amritat' (immortality) refers to the realization that our true self — pure consciousness — never dies. Modern existential psychology (Yalom, Frankl) echoes this: acceptance of mortality paradoxically leads to a fuller, more fearless engagement with life.",
+words:[ {
+    s: "त्र्यम्बकम्", r:"Tryambakam", m:"Three-eyed one (Shiva)", mHi:"त्रिनेत्र शिव"
+}
+
+,
+{
+s: "यजामहे", r:"Yajāmahe", m:"We worship / honor", mHi:"हम पूजते हैं"
+}
+
+,
+{
+s: "सुगन्धिम्", r:"Sugandhim", m:"The fragrant / sweet-smelling", mHi:"सुगंधित"
+}
+
+,
+{
+s: "पुष्टिवर्धनम्", r:"Puṣṭivardhanam", m:"Who increases strength / nourisher", mHi:"पुष्टि बढ़ाने वाले"
+}
+
+,
+{
+s: "उर्वारुकम्", r:"Urvārukam", m:"Like a cucumber / ripe fruit", mHi:"ककड़ी की तरह"
+}
+
+,
+{
+s: "बन्धनात्", r:"Bandhanāt", m:"From bondage / from the stem", mHi:"बंधन से"
+}
+
+,
+{
+s: "मृत्योर्", r:"Mṛtyor", m:"From death", mHi:"मृत्यु से"
+}
+
+,
+{
+s: "मुक्षीय", r:"Mukṣīya", m:"May I be liberated", mHi:"मुक्त हों"
+}
+
+,
+{
+s: "माऽमृतात्", r:"Māmṛtāt", m:"Not from immortality / to moksha", mHi:"अमृत की ओर"
+}
+
+,
+]
+}
+
+,
+{
+
+id:"shanti",
+title:"Shanti Mantra",
+titleHi:"शांति मंत्र",
+category:"peace",
+icon:"🕊️",
+source:"Brihadaranyaka Upanishad",
+sourceHi:"बृहदारण्यक उपनिषद",
+deity:"Universal Consciousness",
+deityHi:"विश्व चेतना",
+difficulty:"beginner",
+bestTime:"Any time, before sleep",
+bestTimeHi:"किसी भी समय",
+reps:3,
+benefits:["Inner peace",
+"Universal harmony",
+"Calm mind",
+"Compassion"],
+benefitsHi:["आंतरिक शांति",
+"विश्व सौहार्द",
+"शांत मन",
+"करुणा"],
+tags:["peace",
+"universal",
+"upanishad",
+"harmony"],
+sanskrit:"ॐ सर्वे भवन्तु सुखिनः\nसर्वे सन्तु निरामयाः\nसर्वे भद्राणि पश्यन्तु\nमा कश्चिद्दुःखभाग्भवेत्\nॐ शान्तिः शान्तिः शान्तिः",
+trans:"Om Sarve Bhavantu Sukhinaḥ\nSarve Santu Nirāmayāḥ\nSarve Bhadrāṇi Paśyantu\nMā Kaśchid Duḥkhabhāgbhavet\nOm Śāntiḥ Śāntiḥ Śāntiḥ",
+meaningSimple:"May all beings be happy. May all be free from illness. May all see auspiciousness. May no one be touched by sorrow. Peace. Peace. Peace.",
+meaningSimpleHi:"सभी प्राणी सुखी हों। सभी रोगमुक्त हों। सभी शुभ देखें। कोई दुःखी न हो। शांति।",
+meaningDeep:"This mantra is perhaps the most universally humanistic prayer in all of world literature. Unlike prayers that ask for personal benefit, it expands the circle of compassion to include all beings without exception. The threefold 'Shanti' represents peace at three levels: physical (Adhibhautika), cosmic/mental (Adhidaivika), and spiritual (Adhyatmika). This mirrors modern mindfulness research which shows that genuine compassion for others (loving-kindness meditation / Metta) is one of the most powerful routes to personal psychological well-being and reduced self-referential anxiety.",
+words:[ {
+    s: "सर्वे", r:"Sarve", m:"All beings", mHi:"सभी"
+}
+
+,
+{
+s: "भवन्तु", r:"Bhavantu", m:"May they be", mHi:"हों"
+}
+
+,
+{
+s: "सुखिनः", r:"Sukhinaḥ", m:"Happy / joyful", mHi:"सुखी"
+}
+
+,
+{
+s: "निरामयाः", r:"Nirāmayāḥ", m:"Free from illness", mHi:"रोगमुक्त"
+}
+
+,
+{
+s: "भद्राणि", r:"Bhadrāṇi", m:"Auspiciousness / goodness", mHi:"शुभ"
+}
+
+,
+{
+s: "पश्यन्तु", r:"Paśyantu", m:"May they see", mHi:"देखें"
+}
+
+,
+{
+s: "शान्तिः", r:"Śāntiḥ", m:"Peace (threefold)", mHi:"शांति"
+}
+
+,
+]
+}
+
+,
+{
+
+id:"asato-ma",
+title:"Asato Mā Sadgamaya",
+titleHi:"असतो मा सद्गमय",
+category:"wisdom",
+icon:"✨",
+source:"Brihadaranyaka Upanishad 1.3.28",
+sourceHi:"बृहदारण्यक उपनिषद १.३.२८",
+deity:"Universal Truth (Brahman)",
+deityHi:"परम सत्य (ब्रह्म)",
+difficulty:"beginner",
+bestTime:"Morning meditation",
+bestTimeHi:"प्रातः ध्यान",
+reps:3,
+benefits:["Clarity",
+"Seeking truth",
+"Overcoming illusion",
+"Spiritual growth"],
+benefitsHi:["स्पष्टता",
+"सत्य की खोज",
+"माया से मुक्ति",
+"आध्यात्मिक विकास"],
+tags:["truth",
+"light",
+"immortality",
+"prayer"],
+sanskrit:"असतो मा सद्गमय\nतमसो मा ज्योतिर्गमय\nमृत्योर्माऽमृतं गमय\nॐ शान्तिः शान्तिः शान्तिः",
+trans:"Asato Mā Sadgamaya\nTamaso Mā Jyotirgamaya\nMṛtyormāmṛtaṃ Gamaya\nOm Śāntiḥ Śāntiḥ Śāntiḥ",
+meaningSimple:"Lead me from untruth to truth. Lead me from darkness to light. Lead me from death to immortality. Peace, Peace, Peace.",
+meaningSimpleHi:"मुझे असत्य से सत्य की ओर ले जाओ। अंधकार से प्रकाश की ओर। मृत्यु से अमरत्व की ओर।",
+meaningDeep:"These three couplets represent the complete spiritual journey of a human being mapped across three dimensions. 'Asat to Sat' — from illusion to reality — is about seeing through false narratives and limiting beliefs. 'Tamas to Jyotir' — from ignorance to knowledge — is the journey of inquiry and wisdom. 'Mrityor to Amritat' — from death to immortality — is the ultimate realization that our essential nature is beyond birth and death. This maps precisely onto Abraham Maslow's hierarchy of needs, Carl Jung's individuation process, and Viktor Frankl's logotherapy — all describe a journey from limitation to wholeness.",
+words:[ {
+    s: "असतः", r:"Asataḥ", m:"From untruth / illusion", mHi:"असत्य से"
+}
+
+,
+{
+s: "मा", r:"Mā", m:"Me / us", mHi:"मुझे"
+}
+
+,
+{
+s: "सत्", r:"Sat", m:"To truth / reality", mHi:"सत्य की ओर"
+}
+
+,
+{
+s: "गमय", r:"Gamaya", m:"Lead / guide", mHi:"ले जाओ"
+}
+
+,
+{
+s: "तमसः", r:"Tamasaḥ", m:"From darkness / ignorance", mHi:"अंधकार से"
+}
+
+,
+{
+s: "ज्योतिः", r:"Jyotiḥ", m:"To light / knowledge", mHi:"प्रकाश की ओर"
+}
+
+,
+{
+s: "मृत्योः", r:"Mṛtyoḥ", m:"From death / limitation", mHi:"मृत्यु से"
+}
+
+,
+{
+s: "अमृतम्", r:"Amṛtam", m:"To immortality / liberation", mHi:"अमृत की ओर"
+}
+
+,
+]
+}
+
+,
+{
+
+id:"om-namah-shivaya",
+title:"Om Namah Shivaya",
+titleHi:"ॐ नमः शिवाय",
+category:"devotion",
+icon:"🔱",
+source:"Krishna Yajurveda — Shri Rudram",
+sourceHi:"कृष्ण यजुर्वेद — श्री रुद्रम्",
+deity:"Lord Shiva",
+deityHi:"भगवान शिव",
+difficulty:"beginner",
+bestTime:"Anytime, 108 repetitions in morning",
+bestTimeHi:"किसी भी समय, प्रातः १०८ बार",
+reps:108,
+benefits:["Transformation",
+"Inner peace",
+"Element balance",
+"Focus"],
+benefitsHi:["परिवर्तन",
+"आंतरिक शांति",
+"पञ्चतत्व संतुलन",
+"एकाग्रता"],
+tags:["shiva",
+"devotion",
+"five elements",
+"beginner"],
+sanskrit:"ॐ नमः शिवाय",
+trans:"Om Namaḥ Śivāya",
+meaningSimple:"I bow to Lord Shiva, the auspicious and pure consciousness residing within all beings.",
+meaningSimpleHi:"मैं भगवान शिव को नमस्कार करता हूँ जो सभी प्राणियों में शुभ चेतना के रूप में हैं।",
+meaningDeep:"Na-Ma-Śi-Vā-Ya — these five syllables correspond to the five elements: Na=Earth, Ma=Water, Śi=Fire, Vā=Air, Ya=Space (Akasha). This mantra is therefore a recognition of the divine in all physical reality. When chanted, you are affirming that the entire material universe is sacred. From a psychological perspective, this practice cultivates what is called 'non-dual awareness' — the ability to see sacredness in ordinary experience, which positive psychology research links to transcendence, one of Seligman's highest PERMA elements. Neurologically, repetitive chanting (japa) activates the default mode network in a unique pattern associated with reduced self-criticism and increased compassion.",
+words:[ {
+    s: "ॐ", r:"Om", m:"Universal consciousness", mHi:"परम चेतना"
+}
+
+,
+{
+s: "नमः", r:"Namaḥ", m:"I bow / surrender with reverence", mHi:"नमन करता हूँ"
+}
+
+,
+{
+s: "शिवाय", r:"Śivāya", m:"To Shiva / the auspicious one", mHi:"शिव को"
+}
+
+,
+]
+}
+
+,
+{
+
+id:"soham",
+title:"So'Ham — I Am That",
+titleHi:"सोऽहम् — मैं वही हूँ",
+category:"focus",
+icon:"🌬️",
+source:"Isha Upanishad",
+sourceHi:"ईश उपनिषद",
+deity:"Atman (Self)",
+deityHi:"आत्मा",
+difficulty:"advanced",
+bestTime:"Meditation sessions, breathwork",
+bestTimeHi:"ध्यान सत्र, प्राणायाम",
+reps:21,
+benefits:["Self-awareness",
+"Deep meditation",
+"Ego dissolution",
+"Clarity"],
+benefitsHi:["आत्म-जागरूकता",
+"गहरा ध्यान",
+"अहंकार विसर्जन",
+"स्पष्टता"],
+tags:["meditation",
+"self-realization",
+"breath",
+"consciousness"],
+sanskrit:"सोऽहम्",
+trans:"So'Ham",
+meaningSimple:"I am That. My individual self is identical with the universal consciousness. The small 'I' and the infinite 'That' are one single reality.",
+meaningSimpleHi:"मैं वही हूँ। मेरा व्यक्तिगत अस्तित्व उस परम चेतना के साथ एक है।",
+meaningDeep:"So'Ham is the sound the breath itself makes — 'So' (the sound of inhalation) and 'Ham' (the sound of exhalation). This means every living breath is already an unconscious meditation — a natural affirmation of our divine nature happening 21,600 times per day. Conscious synchronization of awareness with this natural breath-mantra is called 'Ajapa Japa' — the mantra that repeats itself. Philosophically, it encapsulates the entire Advaita Vedanta: Atman = Brahman. Modern mindfulness research (MBSR, Jon Kabat-Zinn) confirms that breath-synchronized awareness dramatically reduces cortisol, improves interoception, and promotes neuroplasticity through increased grey matter density in the insula.",
+words:[ {
+    s: "सः", r:"Saḥ", m:"That (universal Brahman)", mHi:"वह (परम चेतना)"
+}
+
+,
+{
+s: "अहम्", r:"Aham", m:"I (individual Atman)", mHi:"मैं (आत्मा)"
+}
+
+,
+]
+}
+
+,
+{
+
+id:"lokah",
+title:"Lokah Samastah",
+titleHi:"लोकाः समस्ताः",
+category:"peace",
+icon:"🌍",
+source:"Vedic Prayer (Traditional)",
+sourceHi:"वैदिक प्रार्थना",
+deity:"All of Creation",
+deityHi:"सम्पूर्ण सृष्टि",
+difficulty:"beginner",
+bestTime:"After yoga, before meals, anytime",
+bestTimeHi:"योग के बाद, भोजन से पहले",
+reps:3,
+benefits:["Compassion",
+"Universal love",
+"Inner peace",
+"Interconnectedness"],
+benefitsHi:["करुणा",
+"सार्वभौमिक प्रेम",
+"आंतरिक शांति",
+"परस्पर संबद्धता"],
+tags:["compassion",
+"all beings",
+"happiness",
+"yoga",
+"universal"],
+sanskrit:"लोकाः समस्ताः सुखिनो भवन्तु",
+trans:"Lokāḥ Samastāḥ Sukhino Bhavantu",
+meaningSimple:"May all beings in all worlds be happy and free.",
+meaningSimpleHi:"सभी लोकों में सभी प्राणी सुखी और मुक्त हों।",
+meaningDeep:"In just four words, this mantra contains what many consider the highest ethical principle of the Vedic tradition: the unconditional well-being of ALL without exception. 'Lokah' (worlds/realms) is plural — the mantra transcends Earth-centered thinking to include all planes of existence. This is the direct Vedic equivalent of the Buddhist concept of Metta (loving-kindness), which Barbara Fredrickson's research at UNC shows activates the vagal tone, increases positive emotions, and reduces inflammatory biomarkers. The act of wishing happiness for 'all' — including those we dislike — is one of the most counter-intuitive and simultaneously most healing psychological practices known.",
+words:[ {
+    s: "लोकाः", r:"Lokāḥ", m:"Worlds / all realms of existence", mHi:"समस्त लोक"
+}
+
+,
+{
+s: "समस्ताः", r:"Samastāḥ", m:"All / without exception", mHi:"सभी"
+}
+
+,
+{
+s: "सुखिनः", r:"Sukhinaḥ", m:"May they be happy", mHi:"सुखी हों"
+}
+
+,
+{
+s: "भवन्तु", r:"Bhavantu", m:"May they become / be", mHi:"हो जाएं"
+}
+
+,
+]
+}
+
+,
+{
+
+id:"hanuman",
+title:"Hanuman Chalisa (Opening)",
+titleHi:"हनुमान चालीसा",
+category:"courage",
+icon:"🙏",
+source:"Ramcharitmanas — Tulsidas",
+sourceHi:"रामचरितमानस — तुलसीदास",
+deity:"Lord Hanuman",
+deityHi:"भगवान हनुमान",
+difficulty:"beginner",
+bestTime:"Morning and Tuesday evenings",
+bestTimeHi:"प्रातः और मंगलवार संध्या",
+reps:1,
+benefits:["Courage",
+"Strength",
+"Removing obstacles",
+"Devotion",
+"Mental strength"],
+benefitsHi:["साहस",
+"शक्ति",
+"बाधा निवारण",
+"भक्ति",
+"मानसिक बल"],
+tags:["courage",
+"strength",
+"devotion",
+"hanuman",
+"protection"],
+sanskrit:"श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि।।\nबुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।\nबल बुद्धि बिद्या देहु मोहिं, हरहु कलेस बिकार।।",
+trans:"Śrīguru Carana Saroja Raja, Nija Manu Mukuru Sudhāri.\nBaranaum Raghubar Bimala Jasu, Jo Dāyaku Phala Cāri.\nBuddhihīna Tanu Jānike, Sumiraum Pavana-Kumāra.\nBala Buddhi Bidyā Dehu Mohim, Harahu Kaleśa Bikāra.",
+meaningSimple:"Cleaning the mirror of my mind with the dust of my Guru's lotus feet, I describe the pure glory of Lord Rama. Knowing my body to be without intellect, I remember Hanuman — Son of Wind — please grant me strength, intellect and wisdom, and remove my sorrow.",
+meaningSimpleHi:"गुरु-चरण की रज से मन-दर्पण शुद्ध करके राम का यश वर्णन करता हूँ। पवनकुमार का स्मरण कर बल, बुद्धि, विद्या माँगता हूँ।",
+meaningDeep:"The Hanuman Chalisa begins with a powerful act of psychological humility — the poet acknowledges his own limitations ('Buddhihina tanu') and asks for help. This is not weakness but wisdom. Modern psychology calls this 'intellectual humility' — the recognition that individual mind has limits and benefits from something larger than itself. The metaphor of polishing the 'mirror of mind' with grace describes precisely how contemplative practice works: removing the distortions (cognitive biases, emotional reactivity, ego defenses) that prevent clear perception. Hanuman himself is a model of what psychology calls 'integrated strength' — immense power combined with complete humility and devotion.",
+words:[ {
+    s: "श्रीगुरु", r:"Śrīguru", m:"The revered teacher", mHi:"श्रद्धेय गुरु"
+}
+
+,
+{
+s: "चरन", r:"Carana", m:"Sacred feet", mHi:"पवित्र चरण"
+}
+
+,
+{
+s: "सरोज", r:"Saroja", m:"Lotus", mHi:"कमल"
+}
+
+,
+{
+s: "मुकुरु", r:"Mukuru", m:"Mirror (of mind)", mHi:"मन-दर्पण"
+}
+
+,
+{
+s: "बुद्धिहीन", r:"Buddhihīna", m:"Lacking intellect", mHi:"बुद्धिहीन"
+}
+
+,
+{
+s: "पवन-कुमार", r:"Pavana-Kumāra", m:"Son of Wind (Hanuman)", mHi:"वायुपुत्र हनुमान"
+}
+
+,
+]
+}
+
+];
+
+const CATEGORIES=[ {
+    id: "all", label:"All", labelHi:"सभी", icon:"🕉️"
+}
+
+,
+{
+id: "peace", label:"Peace", labelHi:"शांति", icon:"🕊️"
+}
+
+,
+{
+id: "focus", label:"Focus", labelHi:"एकाग्रता", icon:"🎯"
+}
+
+,
+{
+id: "courage", label:"Courage", labelHi:"साहस", icon:"⚡"
+}
+
+,
+{
+id: "healing", label:"Healing", labelHi:"उपचार", icon:"💚"
+}
+
+,
+{
+id: "wisdom", label:"Wisdom", labelHi:"ज्ञान", icon:"💡"
+}
+
+,
+{
+id: "devotion", label:"Devotion", labelHi:"भक्ति", icon:"🙏"
+}
+
+,
+];
+
+const QUESTIONS_EN=[ "I'm feeling anxious about my future",
+"How do I deal with a difficult relationship?",
+"I'm struggling with self-doubt and low confidence",
+"How can I find more meaning in my work?",
+"I'm grieving a loss and don't know how to move forward",
+"How do I control my anger?",
+"I feel lonely and disconnected",
+"I'm confused about an important life decision",
+"How do I overcome fear of failure?",
+"I want to build a daily spiritual practice",
+];
+
+const QUESTIONS_HI=[ "मुझे अपने भविष्य को लेकर चिंता है",
+"मैं एक कठिन रिश्ते से कैसे निपटूं?",
+"मैं आत्म-संदेह से जूझ रहा हूँ",
+"मैं अपने काम में अधिक अर्थ कैसे पा सकता हूँ?",
+"मैं किसी के जाने का शोक मना रहा हूँ",
+"मैं अपने क्रोध को कैसे नियंत्रित करूं?",
+"मैं अकेला और अलग-थलग महसूस करता हूँ",
+"मैं एक महत्वपूर्ण निर्णय को लेकर भ्रमित हूँ",
+];
+
+/* ============================================================
+   12B. STATE
+   ============================================================ */
+let state= {
+    lang: 'en',
+        theme: 'light',
+        page: 'home',
+        activeCategory: 'all',
+        searchQuery: '',
+        bookmarks: JSON.parse(localStorage.getItem('rigvani_bookmarks') || '[]'),
+        openMantra: null,
+        practiceCount: 0,
+        chatMessages: [],
+        isTyping: false,
+        meaningTab: 'simple',
+        audioPlaying: false,
+        audioInterval: null,
+}
+
+;
+
+/* ============================================================
+   12C. LANGUAGE / THEME HELPERS
+   ============================================================ */
+function t(enText, hiText) {
+    return state.lang==='hi' && hiText ? hiText: enText;
+}
+
+function setLang(lang) {
+    state.lang=lang;
+    document.getElementById('lang-en').className='lang-btn'+(lang==='en' ?' active':'');
+    document.getElementById('lang-hi').className='lang-btn'+(lang==='hi' ?' active':'');
+    document.getElementById('lang-en-m').className='lang-btn'+(lang==='en' ?' active':'');
+    document.getElementById('lang-hi-m').className='lang-btn'+(lang==='hi' ?' active':'');
+    updateAllText();
+    if(state.page==='mantras') renderMantraPage();
+    if(state.page==='guidance') renderGuidancePage();
+}
+
+function toggleTheme() {
+    state.theme=state.theme==='light' ? 'dark': 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.querySelector('.theme-btn').textContent=state.theme==='light' ? '🌙': '☀️';
+    localStorage.setItem('rigvani_theme', state.theme);
+}
+
+function updateAllText() {
+    // Navbar
+    document.getElementById('nav-home').textContent=t('Home', 'होम');
+    document.getElementById('nav-mantras').textContent=t('Mantras', 'मंत्र');
+    document.getElementById('nav-guidance').textContent=t('Guidance', 'मार्गदर्शन');
+    document.getElementById('nav-diagrams').textContent=t('Diagrams', 'आरेख');
+    document.getElementById('nav-about').textContent=t('About', 'हमारे बारे में');
+    // Hero
+    document.getElementById('h-eyebrow').textContent=t('Vedic Wisdom Platform', 'वैदिक ज्ञान मंच');
+    document.getElementById('h-title-1').textContent=t('Ancient Wisdom', 'प्राचीन ज्ञान');
+    document.getElementById('h-title-2').textContent=t('for Modern Life', 'आधुनिक जीवन के लिए');
+    document.getElementById('h-subtitle').textContent=t('Discover the transformative power of Vedic mantras and receive thoughtful guidance rooted in Hindu philosophy and modern psychology.',
+        'वैदिक मंत्रों की परिवर्तनकारी शक्ति की खोज करें और हिंदू दर्शन पर आधारित मार्गदर्शन प्राप्त करें।'
+    );
+    document.getElementById('h-cta1').textContent=t('Explore Mantras', 'मंत्र देखें');
+    document.getElementById('h-cta2').textContent=t('Get Guidance', 'मार्गदर्शन लें');
+    document.getElementById('h-note').textContent=t('Free forever. No account needed.', 'सदा मुफ्त। कोई खाता नहीं।');
+    // Stats
+    document.getElementById('stat1').textContent=t('Sacred Mantras', 'पवित्र मंत्र');
+    document.getElementById('stat2').textContent=t('Scripture References', 'शास्त्र संदर्भ');
+    document.getElementById('stat3').textContent=t('Languages', 'भाषाएं');
+    document.getElementById('stat4').textContent=t('Free Always', 'सदा मुफ्त');
+    // Features section
+    document.getElementById('feat-eyebrow').textContent=t('What We Offer', 'हम क्या प्रदान करते हैं');
+    document.getElementById('feat-title').textContent=t('Everything You Need to Grow', 'विकास के लिए सब कुछ');
+    document.getElementById('feat-subtitle').textContent=t('A gentle bridge between timeless wisdom and your present moment',
+        'शाश्वत ज्ञान और आपके वर्तमान के बीच एक सेतु'
+    );
+    document.getElementById('f1-title').textContent=t('Learn Sacred Mantras', 'पवित्र मंत्र सीखें');
+    document.getElementById('f1-desc').textContent=t('Explore mantras with Sanskrit text, pronunciation guides, word-by-word meanings, and audio support.',
+        'संस्कृत पाठ, उच्चारण मार्गदर्शिका, शब्द-दर-शब्द अर्थ के साथ मंत्रों का अन्वेषण करें।'
+    );
+    document.getElementById('f2-title').textContent=t('AI-Powered Guidance', 'AI मार्गदर्शन');
+    document.getElementById('f2-desc').textContent=t('Share your concerns and receive guidance rooted in Hindu scriptures and modern psychological insights.',
+        'अपनी चिंताएं साझा करें और शास्त्रों पर आधारित मार्गदर्शन प्राप्त करें।'
+    );
+    document.getElementById('f3-title').textContent=t('Practice & Memorize', 'अभ्यास करें');
+    document.getElementById('f3-desc').textContent=t('Use our repeat practice mode to memorize mantras at your own pace with gentle counting.',
+        'दोहराव अभ्यास मोड से धीरे-धीरे मंत्र कंठस्थ करें।'
+    );
+    document.getElementById('f4-title').textContent=t('Deep Understanding', 'गहरी समझ');
+    document.getElementById('f4-desc').textContent=t('Go beyond surface meanings — explore philosophical depth and psychological parallels.',
+        'सतही अर्थों से परे जाएं — दार्शनिक गहराई का अन्वेषण करें।'
+    );
+    // Featured
+    document.getElementById('fp-eyebrow').textContent=t('Start Your Journey', 'अपनी यात्रा शुरू करें');
+    document.getElementById('fp-title').textContent=t('Featured Mantras', 'चुनिंदा मंत्र');
+    document.getElementById('fp-subtitle').textContent=t('Begin with these foundational sacred chants', 'इन मूलभूत मंत्रों से शुरुआत करें');
+    document.getElementById('fp-cta').textContent=t('View All Mantras', 'सभी मंत्र देखें');
+    // Mantra page
+    const ms=document.getElementById('mp-title');
+    if(ms) ms.textContent=t('Sacred Mantras', 'पवित्र मंत्र');
+    const mss=document.getElementById('mp-subtitle');
+    if(mss) mss.textContent=t('Explore Vedic mantras with pronunciation, meaning, and practice', 'उच्चारण, अर्थ और अभ्यास के साथ वैदिक मंत्रों का अन्वेषण करें');
+    // Guidance page
+    const gp=document.getElementById('gp-title');
+    if(gp) gp.textContent=t('Seek Guidance', 'मार्गदर्शन लें');
+    const gs=document.getElementById('gp-subtitle');
+    if(gs) gs.textContent=t("Share what's on your mind. Receive wisdom from Hindu scriptures and modern psychology.",
+        'अपने मन की बात साझा करें। शास्त्रों और मनोविज्ञान से ज्ञान प्राप्त करें।'
+    );
+    // Search
+    const si=document.getElementById('mantraSearch');
+    if(si) si.placeholder=t('Search mantras...', 'मंत्र खोजें...');
+    // Chat
+    const ci=document.getElementById('chatInput');
+    if(ci) ci.placeholder=t('What is troubling you? Describe your situation...',
+        'आपको क्या परेशान कर रहा है?...'
+    );
+    const cc=document.getElementById('cc-label');
+    if(cc) cc.textContent=t('Clear', 'साफ करें');
+    const gst=document.getElementById('gs-title');
+    if(gst) gst.textContent=t('Explore Questions', 'प्रश्न खोजें');
+    const disc=document.getElementById('gp-disc');
+    if(disc) disc.textContent=t('This guidance is for reflection and inspiration. For serious mental health concerns, please consult a qualified professional.',
+        'यह मार्गदर्शन चिंतन के लिए है। गंभीर मानसिक स्वास्थ्य चिंताओं के लिए किसी पेशेवर से परामर्श लें।'
+    );
+    const cdisc=document.getElementById('chat-disc');
+    if(cdisc) cdisc.textContent=t('🙏 Guidance for reflection only · Not a substitute for professional help',
+        '🙏 केवल चिंतन के लिए · पेशेवर सहायता का विकल्प नहीं'
+    );
+    // About
+    const apt=document.getElementById('ap-title');
+    if(apt) apt.textContent=t('About RigVani', 'ऋग्वाणी के बारे में');
+    const apmt=document.getElementById('ap-m-title');
+    if(apmt) apmt.textContent=t('Our Mission', 'हमारा मिशन');
+    const appt=document.getElementById('ap-p-title');
+    if(appt) appt.textContent=t('Our Philosophy', 'हमारा दर्शन');
+    // Footer
+    const fdesc=document.getElementById('f-desc');
+    if(fdesc) fdesc.textContent=t('A free platform dedicated to making Vedic wisdom accessible and applicable to everyday life.',
+        'वैदिक ज्ञान को सुलभ बनाने के लिए एक मुफ्त मंच।'
+    );
+    const fq=document.getElementById('f-quick');
+    if(fq) fq.textContent=t('Quick Links', 'त्वरित लिंक');
+    const fl=document.getElementById('f-legal');
+    if(fl) fl.textContent=t('Legal', 'कानूनी');
+    const fc=document.getElementById('f-copy');
+    if(fc) fc.textContent=t('© 2024 RigVani. Made with 🙏 for seekers everywhere.', '© 2024 ऋग्वाणी। साधकों के लिए 🙏 से बनाया।');
+}
+
+/* ============================================================
+   12D. NAVIGATION
+   ============================================================ */
+function navigate(page) {
+    // Hide all
+    document.querySelectorAll('.page-section').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+    // Show target
+    document.getElementById('page-' +page).classList.add('active');
+    const navEl=document.getElementById('nav-' +page);
+    if(navEl) navEl.classList.add('active');
+    state.page=page;
+
+    window.scrollTo({
+        top:0, behavior:'smooth'
+    });
+// Render page
+if(page==='mantras') renderMantraPage();
+if(page==='guidance') renderGuidancePage();
+if(page==='home') renderHomeFeatured();
+updateAllText();
+}
+
+function toggleMobileNav() {
+    const hamburger=document.getElementById('hamburger');
+    const nav=document.getElementById('mobileNav');
+    hamburger.classList.toggle('open');
+    nav.classList.toggle('open');
+}
+
+// Navbar scroll effect
+window.addEventListener('scroll', ()=> {
+        const nb=document.getElementById('navbar');
+        if(window.scrollY>20) nb.classList.add('scrolled'); else nb.classList.remove('scrolled');
+    });
+
+/* ============================================================
+   12E. HOME — FEATURED MANTRAS
+   ============================================================ */
+function renderHomeFeatured() {
+    const container=document.getElementById('featuredMantraCards');
+    if( !container) return;
+    const featured=MANTRAS.slice(0, 3);
+
+    container.innerHTML=featured.map(m=>` <div class="mantra-preview-card card" onclick="openMantraModal('${m.id}')" > <div class="mantra-preview-emoji" >$ {
+            m.icon
+        }
+
+        </div> <div class="mantra-preview-title" >$ {
+            t(m.title, m.titleHi)
+        }
+
+        </div> <div class="mantra-preview-source" >$ {
+            m.source
+        }
+
+        </div> <div class="mantra-preview-sanskrit" >$ {
+            m.sanskrit. */

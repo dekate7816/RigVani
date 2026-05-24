@@ -1,0 +1,286 @@
+/* ============================================================
+   RIGVANI DESIGN SYSTEM — globals.css
+   ============================================================ */
+
+:root {
+  --bg:         #fdfaf5;
+  --surface:    #fffdf8;
+  --surface-2:  #f4ecdd;
+  --surface-3:  #ede0c8;
+  --text:       #1e1208;
+  --text-2:     #3d2a18;
+  --muted:      #715f4d;
+  --border:     #e5d6bd;
+  --border-2:   #d4c0a0;
+
+  --saffron:      #e8620a;
+  --saffron-dark: #ba4d08;
+  --saffron-pale: rgba(232,98,10,.10);
+  --gold:         #d4af37;
+  --gold-pale:    rgba(212,175,55,.14);
+  --crimson:      #8b1a1a;
+
+  --radius:   16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 4px 16px rgba(44,24,16,.08);
+  --shadow:    0 12px 40px rgba(44,24,16,.13);
+  --shadow-lg: 0 24px 70px rgba(44,24,16,.18);
+
+  --font-sans:  'Inter', system-ui, sans-serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-deva:  'Noto Sans Devanagari', sans-serif;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg:        #0d0804;
+  --surface:   #180f09;
+  --surface-2: #231610;
+  --surface-3: #2e1d13;
+  --text:      #f8eddb;
+  --text-2:    #e8d4b8;
+  --muted:     #c5a882;
+  --border:    #3a261a;
+  --border-2:  #4d3322;
+  --shadow-sm: 0 4px 20px rgba(0,0,0,.35);
+  --shadow:    0 14px 50px rgba(0,0,0,.50);
+  --shadow-lg: 0 28px 80px rgba(0,0,0,.65);
+  color-scheme: dark;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video, canvas { display: block; max-width: 100%; }
+
+button, input, textarea, select { font: inherit; cursor: pointer; }
+textarea { cursor: text; }
+
+a { color: inherit; text-decoration: none; }
+
+h1,h2,h3,h4 { line-height: 1.1; letter-spacing: -0.02em; color: var(--text); }
+
+p { color: var(--text-2); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
+
+/* ── Focus ring ── */
+:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Typography helpers ── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--saffron);
+  font-size: .76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.devanagari {
+  font-family: var(--font-deva);
+  color: var(--saffron-dark);
+  white-space: pre-line;
+  line-height: 1.9;
+}
+
+[data-theme="dark"] .devanagari { color: #ffad62; }
+
+.serif { font-family: var(--font-serif); }
+.muted { color: var(--muted); }
+
+/* ── Layout containers ── */
+.container {
+  width: min(1160px, 100% - 40px);
+  margin-inline: auto;
+}
+
+/* ── Surface card ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 22px;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: .9rem;
+  transition: transform 120ms, box-shadow 120ms, opacity 120ms;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+  box-shadow: 0 8px 24px rgba(232,98,10,.28);
+}
+.btn-primary:hover { box-shadow: 0 14px 32px rgba(232,98,10,.38); }
+
+.btn-secondary {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover { border-color: var(--border-2); }
+
+.btn-ghost {
+  color: var(--muted);
+  background: transparent;
+  border-color: transparent;
+  padding: 0 12px;
+}
+.btn-ghost:hover { color: var(--text); background: var(--surface-2); }
+
+.btn-icon {
+  width: 40px; height: 40px; padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-icon:hover { border-color: var(--border-2); }
+.btn-icon.active { color: var(--saffron); border-color: var(--saffron); background: var(--saffron-pale); }
+
+/* ── Icon bubble ── */
+.icon-bubble {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  box-shadow: 0 6px 18px rgba(232,98,10,.30);
+  flex-shrink: 0;
+}
+
+/* ── Chip / filter pill ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 600;
+  transition: color 120ms, background 120ms, border-color 120ms;
+}
+.chip:hover { color: var(--text); border-color: var(--border-2); }
+.chip.active {
+  color: var(--saffron);
+  background: var(--saffron-pale);
+  border-color: color-mix(in srgb, var(--saffron), transparent 55%);
+}
+
+/* ── Tag pill ── */
+.tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+/* ── Badge ── */
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.badge-gold { background: var(--gold-pale); color: var(--gold); }
+.badge-saffron { background: var(--saffron-pale); color: var(--saffron); }
+
+/* ── Progress bar ── */
+.progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.progress-bar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  transition: width 350ms ease;
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ── Skeleton loader ── */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse-ring {
+  0%,100% { opacity: .6; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.05); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.anim-fade-up  { animation: fadeUp .45s ease both; }
+.anim-fade-in  { animation: fadeIn .3s ease both; }
